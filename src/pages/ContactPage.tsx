@@ -83,7 +83,7 @@ export const ContactPage: React.FC = () => {
               Direct Email
             </h2>
             <p className="text-sm text-stone-600 leading-relaxed mt-0.5">
-              Click the email address below to open your email app and send a message directly:
+              Click <strong>Email Us</strong> or the email address below to open your default email app, or copy it:
             </p>
           </div>
         </div>
@@ -91,6 +91,7 @@ export const ContactPage: React.FC = () => {
         <div className="p-4 rounded-2xl bg-[#FAF8F5] border border-stone-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <a
             href={mailtoHref}
+            aria-label={`Email ${recipientEmail}`}
             className="text-sm sm:text-base font-bold text-[#3D684A] hover:underline break-all font-mono"
           >
             {recipientEmail}
@@ -99,6 +100,7 @@ export const ContactPage: React.FC = () => {
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
             <a
               href={mailtoHref}
+              aria-label={`Open default email application to email ${recipientEmail}`}
               className="min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 rounded-xl bg-[#4A7C59] hover:bg-[#3D684A] text-white text-sm sm:text-xs font-semibold shadow-xs transition-colors cursor-pointer"
             >
               <ExternalLink className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
@@ -118,7 +120,7 @@ export const ContactPage: React.FC = () => {
               ) : (
                 <>
                   <Copy className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-stone-500" />
-                  <span>Copy Email</span>
+                  <span>Copy Email Address</span>
                 </>
               )}
             </button>
