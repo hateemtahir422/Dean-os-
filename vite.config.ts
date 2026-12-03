@@ -22,7 +22,8 @@ function seoDomainPlugin(): Plugin {
     name: 'seo-public-domain',
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
-        if (req.url === '/robots.txt') {
+        const reqPath = (req.url || '').split('?')[0];
+        if (reqPath === '/robots.txt') {
           const p = path.resolve(__dirname, 'public/robots.txt');
           if (fs.existsSync(p)) {
             res.setHeader('Content-Type', 'text/plain; charset=utf-8');
@@ -30,7 +31,7 @@ function seoDomainPlugin(): Plugin {
             return;
           }
         }
-        if (req.url === '/sitemap.xml') {
+        if (reqPath === '/sitemap.xml') {
           const p = path.resolve(__dirname, 'public/sitemap.xml');
           if (fs.existsSync(p)) {
             res.setHeader('Content-Type', 'application/xml; charset=utf-8');
