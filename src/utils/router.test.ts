@@ -92,7 +92,8 @@ test('articles repository: contains all 5 required articles with complete struct
     if (
       article.slug !== 'how-to-build-a-daily-routine-that-works' &&
       article.slug !== 'how-to-develop-self-discipline-without-motivation' &&
-      article.slug !== 'how-to-break-bad-habits-and-replace-them'
+      article.slug !== 'how-to-break-bad-habits-and-replace-them' &&
+      article.slug !== 'how-to-stay-consistent-when-you-dont-feel-motivated'
     ) {
       assert.ok(article.takeaways.length >= 3);
 
@@ -126,7 +127,7 @@ test('articles metadata: computes accurate per-article body word counts without 
     'how-to-build-a-daily-routine-that-works': 1201,
     'how-to-develop-self-discipline-without-motivation': 1187,
     'how-to-break-bad-habits-and-replace-them': 1159,
-    'how-to-stay-consistent-when-you-dont-feel-motivated': 654,
+    'how-to-stay-consistent-when-you-dont-feel-motivated': 1118,
     'how-to-plan-your-day-without-feeling-overwhelmed': 686,
   };
 

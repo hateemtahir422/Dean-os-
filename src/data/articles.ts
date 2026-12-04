@@ -183,61 +183,52 @@ export const ARTICLES: Article[] = [
   {
     slug: 'how-to-stay-consistent-when-you-dont-feel-motivated',
     title: 'How to Stay Consistent When You Don\'t Feel Motivated',
-    excerpt: 'Consistency is not about peak performance every day; it is about refusing to drop to zero. Learn the Minimum Viable Day rule and how to maintain momentum on low-energy days.',
-    metaDescription: 'Stay consistent even when motivation disappears using the Minimum Viable Day method and simple task scaling without quitting.',
+    excerpt: 'Starting something new can feel exciting. You may make plans, set goals, and feel ready to work toward them. But after a few days or weeks, that excitement can disappear.',
+    metaDescription: 'Stay consistent when motivation fades by focusing on progress over perfection, choosing maintainable goals, tracking effort, and planning for interruptions.',
     category: 'Personal Development',
-    readTime: '6 min read',
+    readTime: '5 min read',
     publishedDate: 'November 2026',
-    takeaways: [
-      'Consistency does not require heroic output every day; it requires protecting your baseline.',
-      'A Minimum Viable Day protocol allows you to make progress even during illness, exhaustion, or emotional stress.',
-      'Scaling down the scope of a task preserves the identity of showing up.',
-      'Perfectionism is the enemy of consistency: an average effort on a bad day is what creates long-term success.',
-    ],
+    takeaways: [],
     sections: [
       {
-        heading: '1. The Perfectionism Trap: Why All-or-Nothing Thinking Destroys Consistency',
-        body: 'When people experience low energy, fatigue, or sadness, their standard reaction is total surrender: "I can\'t do my full two-hour study session or finish all five tasks, so today is completely wasted." This binary mindset—believing that anything less than 100% effort equals failure—is the primary reason people quit routines. Life is inherently uneven. Long-term consistency is maintained not by avoiding low-energy days, but by having a clear protocol for how to navigate them.',
-        commonMistakes: [
-          'Equating low energy with personal laziness.',
-          'Canceling entire days because conditions are not ideal.',
-          'Attempting to overcompensate the following day with exhausting 12-hour work marathons.',
-        ],
+        heading: '',
+        body: 'This is where consistency becomes difficult. Progress often requires showing up after the initial excitement has passed, especially when results are slow or life becomes unpredictable.\n\nStaying consistent does not mean performing perfectly every day. It means finding ways to continue, adjust, and return to your goals when your circumstances change.\n\nHere are practical ways to maintain progress without depending on constant motivation.',
       },
       {
-        heading: '2. The "Minimum Viable Day" Protocol',
-        body: 'Every resilient system has an emergency low-power mode. When your phone battery drops to 5%, it dims the screen and suspends background animations so critical calls still go through. You need the exact same mechanism for your personal routine. When energy is at 20%, you should not attempt 100% output. Instead, execute your pre-defined "Floor Version" of the routine.',
-        practicalSteps: [
-          'Define the Full Version and Floor Version for every major commitment.',
-          'Full Study: 2 hours of deep problem-solving. Floor Version: 15 minutes of reviewing key summary flashcards.',
-          'Full Workout: 45 minutes of heavy exercise. Floor Version: 10 minutes of gentle mobility stretches.',
-          'Full Outreach: 10 personalized client messages. Floor Version: 1 follow-up message to an existing contact.',
-        ],
-        practicalExample: {
-          scenario: 'An academy learner wakes up with a throbbing headache and sinus congestion. Their schedule calls for two hours of challenging mathematics practice. Overwhelmed by the thought, they stay in bed all day and fall three days behind schedule.',
-          implementation: 'They activate their Minimum Viable Day rule: they sit up for 15 minutes, calmly review one page of formula summaries, tick the baseline box, and rest guilt-free. The habit of showing up is preserved, and they resume full study the next day with confidence.',
-        },
+        heading: '1. Focus on Progress, Not Perfect Performance',
+        body: 'One reason people struggle with consistency is that they expect every attempt to look the same.\n\nYou might plan to exercise for an hour, study for two hours, or work on a project every evening. When you cannot meet that expectation, you may feel that the entire day has been wasted.\n\nReplace this all-or-nothing thinking with a more flexible approach.\n\nDecide what a normal effort looks like and what a smaller effort looks like on difficult days.\n\nFor example, if your usual study session is one hour, a short review of your notes can help you stay connected to the subject when time is limited.\n\nA smaller effort is not the same as giving up. It gives you a practical way to continue when your ideal plan is not possible.',
       },
       {
-        heading: '3. Detaching Physical Action From Emotional Weather',
-        body: 'Professional writers, athletes, and craftsmen do not consult their feelings before beginning their work. They treat their commitments like professional appointments. You do not ask yourself if you "feel inspired" to brush your teeth before bed; it is an automatic hygiene habit. When you treat your daily anchors with the same calm neutrality, you stop negotiating with internal resistance.',
-        practicalSteps: [
-          'Stop asking yourself "how do I feel about doing this?" before sitting down.',
-          'Tell yourself: "I am feeling tired today, and that is completely okay. I will still complete my 10-minute baseline."',
-          'Acknowledge internal resistance without allowing it to control your hands and feet.',
-        ],
+        heading: '2. Choose a Goal You Can Actually Maintain',
+        body: 'An ambitious goal can be exciting, but it may become difficult to maintain if it demands more time and energy than you have available.\n\nLook honestly at your current responsibilities before deciding how much effort you can commit.\n\nIf you work full-time, have family responsibilities, or study alongside other commitments, your available time may be limited.\n\nChoose a level of effort that fits your actual circumstances.\n\nFor example, instead of promising to work on a personal project every evening for two hours, choose three realistic sessions each week.\n\nYou can increase your effort later if the schedule becomes manageable.\n\nConsistency is easier to maintain when your expectations match your life.',
       },
       {
-        heading: '4. The Cumulative Power of Never Dropping to Zero',
-        body: 'Maintaining a baseline preserves the psychological momentum chain. When you skip a task entirely, starting again tomorrow requires overcoming heavy static friction. When you complete even 15 minutes, tomorrow feels like a natural continuation. Consistency is a muscle that strengthens every time you show up under less-than-ideal conditions.',
-        commonMistakes: [
-          'Believing that a 15-minute session is "too small to matter."',
-          'Feeling guilty for using the Floor Version instead of celebrating your resilience.',
-        ],
+        heading: '3. Create a Way to Track Your Progress',
+        body: 'It can be difficult to stay committed when you cannot see whether your efforts are adding up.\n\nUse a simple method to record your progress.\n\nYou could maintain a notebook, a calendar, or a basic checklist. Record the actions that matter rather than trying to measure every detail.\n\nFor example, if your goal is to improve your fitness, record completed exercise sessions. If you are learning a skill, note the lessons or practice sessions you finish.\n\nReview your progress once a week.\n\nLook for what is working, where you are struggling, and whether your current plan needs adjustment.\n\nTracking should help you understand your effort. It should not become another demanding task or a reason to criticize yourself.',
       },
       {
-        heading: '5. Conclusion: Average Days Win the Long Game',
-        body: 'Anyone can be productive on days filled with high energy and sunshine. The people who achieve genuine mastery are those who show up quietly and execute their baseline on gray, uninspired Tuesday afternoons. Honor your floor, be gentle with your limits, and keep the chain unbroken.',
+        heading: '4. Prepare for Interruptions Before They Happen',
+        body: 'Unexpected events can interrupt even a well-planned goal.\n\nYou might become busy at work, have family responsibilities, travel, or deal with a personal problem.\n\nInstead of assuming that interruptions will never happen, decide how you will respond when they do.\n\nFor example, if you cannot complete your normal workout, you might take a shorter walk when appropriate. If you miss a study session, decide when you can reasonably resume.\n\nYou can also identify which parts of your goal are flexible and which deserve regular attention.\n\nA plan that allows adjustments is more useful than one that only works under perfect conditions.',
+      },
+      {
+        heading: '5. Stop Measuring Success by One Bad Day',
+        body: 'A difficult day can make you feel as though you have lost all your progress.\n\nPerhaps you missed a workout, postponed a project, or spent an entire evening avoiding something important.\n\nDo not let one disappointing day decide what happens next.\n\nLook at the larger pattern instead.\n\nAsk yourself whether you are making progress over time, even if some days are less productive than others.\n\nIf a setback becomes frequent, examine what is causing it. Your goal may be too demanding, your schedule may be unrealistic, or your current approach may need to change.\n\nThe purpose is not to excuse every missed commitment. It is to respond constructively rather than abandoning the goal.',
+      },
+      {
+        heading: '6. Remember Why the Goal Matters',
+        body: 'When progress becomes slow, it helps to reconnect with the reason you started.\n\nWrite down why the goal is important and what you hope it will improve.\n\nKeep the reason specific.\n\nFor example, you may want to learn a skill to qualify for better opportunities, improve your health so everyday activities become easier, or develop a project that could eventually become a business.\n\nReview that reason when you feel disconnected from the goal.\n\nHowever, do not rely on inspiration alone. Your reasons should guide your decisions, while your practical plan helps you continue when enthusiasm is low.',
+      },
+      {
+        heading: '7. Review and Adjust Your Approach Regularly',
+        body: 'Consistency does not mean following the same plan forever.\n\nYour responsibilities, priorities, and available time can change. A schedule that worked last month may no longer be suitable.\n\nSet aside a little time each week to review your progress.\n\nConsider these questions:\n\n- What did I manage to complete?\n- What repeatedly interrupted my progress?\n- Which part of my plan felt unrealistic?\n- What is one adjustment I can make next week?\n\nMake one or two useful changes rather than rebuilding your entire plan every time something goes wrong.\n\nA good approach should support your progress while remaining practical as your circumstances change.',
+      },
+      {
+        heading: 'Frequently Asked Questions',
+        body: '**How can I stay consistent when I have no motivation?**\n\nMake your next action small and clear. Focus on completing something manageable instead of waiting until you feel inspired.\n\n**Is it okay to take breaks from my goals?**\n\nYes. Rest and recovery are important. The key is to make a deliberate decision about your break and identify when you want to return.\n\n**What should I do after missing several days?**\n\nStart again with a manageable action. Review what interrupted your progress and adjust your plan if necessary.\n\n**How do I know if my goal is too demanding?**\n\nIf your plan repeatedly conflicts with your responsibilities, energy, or available time, it may need to be reduced or adjusted.',
+      },
+      {
+        heading: 'Final Thoughts',
+        body: 'Consistency is not about having perfect days or maintaining the same level of effort all the time.\n\nIt is about continuing through ordinary difficulties, making adjustments when necessary, and returning to what matters after interruptions.\n\nChoose a realistic goal, track your progress, and give yourself room to adapt.\n\nYou do not need to be motivated every day to make meaningful progress. You need an approach that allows you to keep going when motivation changes.',
       },
     ],
   },
