@@ -7,7 +7,7 @@ import {
   PRODUCTION_SITE_URL,
   getSiteOrigin,
 } from './router';
-import { ARTICLES } from '../data/articles';
+import { ARTICLES, calculateArticleWordCount } from '../data/articles';
 
 test('router parsing: parses clean public paths correctly', () => {
   assert.deepStrictEqual(parsePath('/'), { path: '/', route: 'home' });
@@ -85,5 +85,25 @@ test('articles repository: contains all 5 required articles with complete struct
       (sec) => sec.commonMistakes && sec.commonMistakes.length > 0
     );
     assert.ok(hasCommonMistakes, `Article "${article.title}" must explain common mistakes`);
+  }
+});
+
+test('articles metadata: computes accurate per-article body word counts without hardcoded 1200 placeholder', () => {
+  const expectedWordCounts: Record<string, number> = {
+    'how-to-build-a-daily-routine-that-works': 703,
+    'how-to-develop-self-discipline-without-motivation': 631,
+    'how-to-break-bad-habits-and-replace-them': 719,
+    'how-to-stay-consistent-when-you-dont-feel-motivated': 654,
+    'how-to-plan-your-day-without-feeling-overwhelmed': 686,
+  };
+
+  for (const article of ARTICLES) {
+    const actual = calculateArticleWordCount(article);
+    assert.strictEqual(
+      actual,
+      expectedWordCounts[article.slug],
+      `Expected exact wordCount for ${article.slug}`
+    );
+    assert.notStrictEqual(actual, 1200);
   }
 });

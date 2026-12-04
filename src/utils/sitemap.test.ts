@@ -39,18 +39,30 @@ test('robots.txt points crawlers to https://techssp.com/sitemap.xml', () => {
   assert.match(robots, /^Sitemap:\s*https:\/\/techssp\.com\/sitemap\.xml$/m);
 });
 
-test('vercel.json excludes sitemap.xml and robots.txt from SPA rewrites and sets XML content-type', () => {
+test('vercel.json serves prerendered static routes directly, excludes sitemap/robots, and routes /app to /app-shell.html', () => {
   const vercelPath = path.join(ROOT, 'vercel.json');
   const vercelConfig = JSON.parse(fs.readFileSync(vercelPath, 'utf8'));
 
   assert.equal(vercelConfig.outputDirectory, 'dist');
+  assert.equal(vercelConfig.cleanUrls, true);
   assert.equal(vercelConfig.trailingSlash, false);
-  assert.ok(Array.isArray(vercelConfig.rewrites) && vercelConfig.rewrites.length > 0);
+  assert.ok(Array.isArray(vercelConfig.rewrites) && vercelConfig.rewrites.length >= 3);
 
-  const spaRewrite = vercelConfig.rewrites[0];
-  assert.equal(spaRewrite.destination, '/index.html');
-  assert.ok(spaRewrite.source.includes('sitemap\\.xml'));
-  assert.ok(spaRewrite.source.includes('robots\\.txt'));
+  const appRewrite = vercelConfig.rewrites.find((r: { source: string }) => r.source === '/app');
+  const dashboardRewrite = vercelConfig.rewrites.find((r: { source: string }) => r.source === '/dashboard');
+  assert.equal(appRewrite?.destination, '/app-shell.html');
+  assert.equal(dashboardRewrite?.destination, '/app-shell.html');
+
+  const fallbackRewrite = vercelConfig.rewrites[vercelConfig.rewrites.length - 1];
+  assert.equal(fallbackRewrite.destination, '/app-shell.html');
+  assert.ok(fallbackRewrite.source.includes('sitemap\\.xml'));
+  assert.ok(fallbackRewrite.source.includes('robots\\.txt'));
+  for (const article of ARTICLES) {
+    assert.ok(
+      fallbackRewrite.source.includes(article.slug),
+      `vercel.json fallback rewrite must exclude prerendered article ${article.slug}`
+    );
+  }
 
   const sitemapHeaderRule = vercelConfig.headers.find(
     (rule: { source: string }) => rule.source === '/sitemap.xml'

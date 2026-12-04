@@ -11,15 +11,19 @@ import {
   Compass,
   Smile,
 } from 'lucide-react';
-import { Link, updatePageMeta } from '../utils/router';
+import { Link, updatePageMeta, getSiteOrigin } from '../utils/router';
+import { getRouteMeta } from '../utils/seo';
 import { ARTICLES } from '../data/articles';
 
 export const HomePage: React.FC = () => {
   useEffect(() => {
-    updatePageMeta(
-      "TechSSP – Personal Growth & Daily Routine Platform",
-      "Build calm daily routines, track a bad-habit streak separately, and stay consistent on your device with zero ads or signups."
-    );
+    const meta = getRouteMeta('/', getSiteOrigin());
+    updatePageMeta(meta.title, meta.description, {
+      isPrivate: meta.isPrivate,
+      type: meta.type,
+      canonicalUrl: meta.canonicalUrl,
+      structuredData: meta.structuredData,
+    });
   }, []);
 
   return (

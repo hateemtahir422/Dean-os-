@@ -1,38 +1,20 @@
 import React, { useState, useEffect } from 'react';
 import { BookOpen, ArrowRight, Clock, Tag, Sparkles, Compass } from 'lucide-react';
 import { Link, updatePageMeta, getSiteOrigin } from '../utils/router';
+import { getRouteMeta } from '../utils/seo';
 import { ARTICLES, Article } from '../data/articles';
 
 export const ResourcesPage: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
 
   useEffect(() => {
-    const origin = getSiteOrigin();
-    const pageUrl = `${origin}/resources`;
-
-    updatePageMeta(
-      "Personal Growth & Daily Routine Resources – TechSSP",
-      "Read practical guides on building daily routines, developing self-discipline without motivation, breaking bad habits, and calm planning.",
-      {
-        isPrivate: false,
-        type: 'website',
-        canonicalUrl: pageUrl,
-        structuredData: {
-          '@context': 'https://schema.org',
-          '@type': 'CollectionPage',
-          name: "Personal Growth & Daily Routine Resources – TechSSP",
-          description:
-            'Read practical guides on building daily routines, developing self-discipline without motivation, breaking bad habits, and calm planning.',
-          url: pageUrl,
-          hasPart: ARTICLES.map((article) => ({
-            '@type': 'Article',
-            headline: article.title,
-            description: article.excerpt,
-            url: `${origin}/resources/${article.slug}`,
-          })),
-        },
-      }
-    );
+    const meta = getRouteMeta('/resources', getSiteOrigin());
+    updatePageMeta(meta.title, meta.description, {
+      isPrivate: meta.isPrivate,
+      type: meta.type,
+      canonicalUrl: meta.canonicalUrl,
+      structuredData: meta.structuredData,
+    });
   }, []);
 
   const categories = [

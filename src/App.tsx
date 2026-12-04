@@ -46,9 +46,13 @@ function AppContent() {
   );
 }
 
-export default function App() {
+interface AppProps {
+  initialPath?: string;
+}
+
+export default function App({ initialPath }: AppProps = {}) {
   return (
-    <RouterProvider>
+    <RouterProvider initialPath={initialPath}>
       <AppContent />
     </RouterProvider>
   );

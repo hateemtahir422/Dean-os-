@@ -342,3 +342,38 @@ export const ARTICLES: Article[] = [
     ],
   },
 ];
+
+export function countWords(text: string): number {
+  return text.trim().split(/\s+/).filter(Boolean).length;
+}
+
+/**
+ * Computes the actual word count of an article's authored body content
+ * (title, excerpt, key takeaways, and all sections including callouts),
+ * excluding site navigation, footer, UI chrome labels, and related links.
+ */
+export function calculateArticleWordCount(article: Article): number {
+  const parts: string[] = [
+    article.title,
+    article.excerpt,
+    ...article.takeaways,
+  ];
+
+  for (const section of article.sections) {
+    parts.push(section.heading, section.body);
+    if (section.commonMistakes) {
+      parts.push(...section.commonMistakes);
+    }
+    if (section.practicalSteps) {
+      parts.push(...section.practicalSteps);
+    }
+    if (section.practicalExample) {
+      parts.push(
+        section.practicalExample.scenario,
+        section.practicalExample.implementation
+      );
+    }
+  }
+
+  return parts.reduce((total, text) => total + countWords(text), 0);
+}

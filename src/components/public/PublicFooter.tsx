@@ -85,7 +85,7 @@ export const PublicFooter: React.FC = () => {
         {/* Bottom Bar */}
         <div className="pt-6 border-t border-[#EAE4D9] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500 text-center sm:text-left">
           <p>
-            © {new Date().getFullYear()} TechSSP. Built for mindful, steady daily consistency.
+            © <span suppressHydrationWarning>{new Date().getFullYear()}</span> TechSSP. Built for mindful, steady daily consistency.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-xs sm:text-[11px]">
             <Link to="/privacy" className="py-1.5 sm:py-0 px-1 hover:underline">

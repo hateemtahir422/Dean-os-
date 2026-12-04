@@ -3,11 +3,20 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
     {
-      "source": "/((?!sitemap\\.xml|robots\\.txt|assets/|favicon\\.ico).*)",
-      "destination": "/index.html"
+      "source": "/app",
+      "destination": "/app-shell.html"
+    },
+    {
+      "source": "/dashboard",
+      "destination": "/app-shell.html"
+    },
+    {
+      "source": "/((?!sitemap\\.xml$|robots\\.txt$|assets/|favicon\\.ico$|app-shell\\.html$|index\\.html$|about(?:\\.html)?$|resources(?:\\.html)?$|resources/(?:how-to-build-a-daily-routine-that-works|how-to-develop-self-discipline-without-motivation|how-to-break-bad-habits-and-replace-them|how-to-stay-consistent-when-you-dont-feel-motivated|how-to-plan-your-day-without-feeling-overwhelmed)(?:\\.html)?$|contact(?:\\.html)?$|privacy(?:\\.html)?$|terms(?:\\.html)?$).+)",
+      "destination": "/app-shell.html"
     }
   ],
   "headers": [

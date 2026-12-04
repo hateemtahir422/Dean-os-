@@ -8,16 +8,20 @@ import {
   Copy,
   ExternalLink,
 } from 'lucide-react';
-import { Link, updatePageMeta } from '../utils/router';
+import { Link, updatePageMeta, getSiteOrigin } from '../utils/router';
+import { getRouteMeta } from '../utils/seo';
 
 export const ContactPage: React.FC = () => {
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   useEffect(() => {
-    updatePageMeta(
-      "Contact Us – Support & Feedback | TechSSP",
-      "Contact TechSSP directly with routine feedback, personal growth article ideas, or privacy inquiries at hateemtahir4@gmail.com."
-    );
+    const meta = getRouteMeta('/contact', getSiteOrigin());
+    updatePageMeta(meta.title, meta.description, {
+      isPrivate: meta.isPrivate,
+      type: meta.type,
+      canonicalUrl: meta.canonicalUrl,
+      structuredData: meta.structuredData,
+    });
   }, []);
 
   const recipientEmail = 'hateemtahir4@gmail.com';

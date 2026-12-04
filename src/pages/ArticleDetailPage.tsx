@@ -12,6 +12,7 @@ import {
   Share2,
 } from 'lucide-react';
 import { Link, updatePageMeta, getSiteOrigin } from '../utils/router';
+import { getRouteMeta } from '../utils/seo';
 import { ARTICLES, Article } from '../data/articles';
 
 const RELATED_SLUG_MAP: Record<string, string[]> = {
@@ -46,40 +47,12 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({ slug }) =>
 
   useEffect(() => {
     if (article) {
-      const pageTitle = `${article.title} | TechSSP`;
-      const metaDesc = article.metaDescription || article.excerpt;
-      const origin = getSiteOrigin();
-      const pageUrl = `${origin}/resources/${article.slug}`;
-
-      updatePageMeta(pageTitle, metaDesc, {
-        isPrivate: false,
-        type: 'article',
-        canonicalUrl: pageUrl,
-        structuredData: {
-          '@context': 'https://schema.org',
-          '@type': 'Article',
-          headline: article.title,
-          description: metaDesc,
-          datePublished: '2026-11-01',
-          dateModified: '2026-11-17',
-          articleSection: article.category,
-          wordCount: 1200,
-          inLanguage: 'en-US',
-          author: {
-            '@type': 'Organization',
-            name: 'TechSSP',
-            url: origin,
-          },
-          publisher: {
-            '@type': 'Organization',
-            name: 'TechSSP',
-            url: origin,
-          },
-          mainEntityOfPage: {
-            '@type': 'WebPage',
-            '@id': pageUrl,
-          },
-        },
+      const meta = getRouteMeta(`/resources/${article.slug}`, getSiteOrigin());
+      updatePageMeta(meta.title, meta.description, {
+        isPrivate: meta.isPrivate,
+        type: meta.type,
+        canonicalUrl: meta.canonicalUrl,
+        structuredData: meta.structuredData,
       });
     } else {
       updatePageMeta(

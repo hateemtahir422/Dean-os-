@@ -1,13 +1,17 @@
 import React, { useEffect } from 'react';
 import { Scale, CheckCircle2, AlertCircle, FileText, ShieldCheck, HeartPulse } from 'lucide-react';
-import { Link, updatePageMeta } from '../utils/router';
+import { Link, updatePageMeta, getSiteOrigin } from '../utils/router';
+import { getRouteMeta } from '../utils/seo';
 
 export const TermsPage: React.FC = () => {
   useEffect(() => {
-    updatePageMeta(
-      "Terms of Service – Usage Guidelines | TechSSP",
-      "Read the TechSSP Terms of Service covering personal productivity usage, wellness disclaimers, and local browser data ownership."
-    );
+    const meta = getRouteMeta('/terms', getSiteOrigin());
+    updatePageMeta(meta.title, meta.description, {
+      isPrivate: meta.isPrivate,
+      type: meta.type,
+      canonicalUrl: meta.canonicalUrl,
+      structuredData: meta.structuredData,
+    });
   }, []);
 
   return (

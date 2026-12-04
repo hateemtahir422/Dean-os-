@@ -1,4 +1,11 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
+import {
+  PRODUCTION_SITE_URL,
+  normalizeSiteUrl,
+  normalizePathname,
+} from './seo';
+
+export { PRODUCTION_SITE_URL, normalizeSiteUrl, normalizePathname };
 
 export type PublicRoute =
   | 'home'
@@ -54,13 +61,6 @@ export function navigate(to: string) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-export const PRODUCTION_SITE_URL = 'https://techssp.com';
-
-export function normalizeSiteUrl(rawUrl?: string): string {
-  const trimmed = (rawUrl || '').trim().replace(/\/+$/, '');
-  return /^https?:\/\//i.test(trimmed) ? trimmed : '';
-}
-
 export function getSiteOrigin(): string {
   const configured =
     typeof import.meta !== 'undefined' &&
@@ -69,11 +69,6 @@ export function getSiteOrigin(): string {
       ? normalizeSiteUrl(import.meta.env.VITE_SITE_URL)
       : '';
   return configured || PRODUCTION_SITE_URL;
-}
-
-export function normalizePathname(pathname: string): string {
-  if (!pathname || pathname === '/') return '/';
-  return pathname.replace(/\/+$/, '') || '/';
 }
 
 export interface PageMetaOptions {
@@ -188,8 +183,12 @@ const RouterContext = createContext<RouterContextType>({
   navigate: () => {},
 });
 
-export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+export const RouterProvider: React.FC<{
+  children: React.ReactNode;
+  initialPath?: string;
+}> = ({ children, initialPath }) => {
   const [routeState, setRouteState] = useState<RouteState>(() => {
+    if (initialPath) return parsePath(initialPath);
     if (typeof window === 'undefined') return { path: '/', route: 'home' };
     return parsePath(window.location.pathname);
   });

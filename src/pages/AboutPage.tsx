@@ -14,14 +14,18 @@ import {
   Layers,
   HelpCircle,
 } from 'lucide-react';
-import { Link, updatePageMeta } from '../utils/router';
+import { Link, updatePageMeta, getSiteOrigin } from '../utils/router';
+import { getRouteMeta } from '../utils/seo';
 
 export const AboutPage: React.FC = () => {
   useEffect(() => {
-    updatePageMeta(
-      "About TechSSP – Calm Routine & Growth Platform",
-      "Discover the mission behind TechSSP: helping students, freelancers, and everyday people build steady habits privately."
-    );
+    const meta = getRouteMeta('/about', getSiteOrigin());
+    updatePageMeta(meta.title, meta.description, {
+      isPrivate: meta.isPrivate,
+      type: meta.type,
+      canonicalUrl: meta.canonicalUrl,
+      structuredData: meta.structuredData,
+    });
   }, []);
 
   return (

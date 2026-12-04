@@ -9,14 +9,18 @@ import {
   Download,
   Volume2,
 } from 'lucide-react';
-import { Link, updatePageMeta } from '../utils/router';
+import { Link, updatePageMeta, getSiteOrigin } from '../utils/router';
+import { getRouteMeta } from '../utils/seo';
 
 export const PrivacyPage: React.FC = () => {
   useEffect(() => {
-    updatePageMeta(
-      "Privacy Policy – Local Storage & Privacy | TechSSP",
-      "Review TechSSP Privacy Policy: 9 localStorage keys, zero tracking cookies or external analytics, Contact email handling, and erasure."
-    );
+    const meta = getRouteMeta('/privacy', getSiteOrigin());
+    updatePageMeta(meta.title, meta.description, {
+      isPrivate: meta.isPrivate,
+      type: meta.type,
+      canonicalUrl: meta.canonicalUrl,
+      structuredData: meta.structuredData,
+    });
   }, []);
 
   return (
@@ -31,7 +35,7 @@ export const PrivacyPage: React.FC = () => {
           Privacy Policy
         </h1>
         <p className="text-sm text-stone-500">
-          Last reviewed &amp; code-verified: November 24, 2026
+          Last reviewed &amp; code-verified: December 3, 2026
         </p>
       </div>
 
@@ -98,7 +102,7 @@ export const PrivacyPage: React.FC = () => {
         </div>
 
         <p>
-          <strong>Contact Us Form Input:</strong> On the Contact Us page, the name, email address, subject, and message you type are kept only in temporary browser memory while you compose them—they are never saved to <code className="bg-[#FAF8F5] px-1.5 py-0.5 rounded border border-stone-200 text-stone-800">localStorage</code> or uploaded to a form backend. When you submit the form, the browser triggers a <code className="bg-[#FAF8F5] px-1.5 py-0.5 rounded border border-stone-200 text-stone-800">mailto:</code> link to open your own email app so you can voluntarily send that message to <span className="font-mono text-xs">hateemtahir4@gmail.com</span>.
+          <strong>Contact Us Direct Email &amp; Copy Feature:</strong> The Contact Us page does not include a contact form and does not collect, store, or transmit your name, email address, or message through any website database. Instead, it displays <span className="font-mono text-xs">hateemtahir4@gmail.com</span> as a clickable <code className="bg-[#FAF8F5] px-1.5 py-0.5 rounded border border-stone-200 text-stone-800">mailto:</code> link (alongside an <strong>&ldquo;Email Us&rdquo;</strong> link) to open your device&apos;s default email application, plus a <strong>&ldquo;Copy Email Address&rdquo;</strong> button that copies <span className="font-mono text-xs">hateemtahir4@gmail.com</span> to your clipboard using local browser APIs only when clicked.
         </p>
       </section>
 
@@ -125,38 +129,73 @@ export const PrivacyPage: React.FC = () => {
           <span>3. Cookies and Tracking Technologies</span>
         </h2>
         <p>
-          The TechSSP application code does <strong>NOT set or read cookies</strong> and does not use <code className="bg-[#FAF8F5] px-1.5 py-0.5 rounded border border-stone-200 text-stone-800">sessionStorage</code> or <code className="bg-[#FAF8F5] px-1.5 py-0.5 rounded border border-stone-200 text-stone-800">IndexedDB</code>:
+          The TechSSP application code itself does <strong>NOT set or read cookies</strong> and does not use <code className="bg-[#FAF8F5] px-1.5 py-0.5 rounded border border-stone-200 text-stone-800">sessionStorage</code> or <code className="bg-[#FAF8F5] px-1.5 py-0.5 rounded border border-stone-200 text-stone-800">IndexedDB</code>:
         </p>
         <ul className="list-disc pl-5 space-y-1.5 text-stone-600">
-          <li>The codebase sets zero HTTP or JavaScript tracking/advertising cookies.</li>
-          <li>We do not embed session replay tools, fingerprinting scripts, or advertising SDKs.</li>
-          <li>We do not sell, rent, or share your routine or habit data with third parties.</li>
+          <li>Our application codebase currently sets zero first-party HTTP or JavaScript tracking cookies.</li>
+          <li>We do not embed session replay tools, fingerprinting scripts, or user-profiling analytics SDKs.</li>
+          <li>We do not sell, rent, or share your locally stored routine, prayer, or habit entries with third parties.</li>
         </ul>
       </section>
 
-      {/* 6. Section 4: Third-Party Services & Browser APIs */}
+      {/* 6. Section 4: Google AdSense & Advertising Cookie Disclosure */}
+      <section className="space-y-4 text-sm text-stone-700 leading-relaxed">
+        <h2 className="text-lg sm:text-xl font-bold text-stone-800 flex items-center gap-2">
+          <Shield className="w-4 h-4 text-[#4A7C59] shrink-0" />
+          <span>4. Google AdSense &amp; Advertising Cookies (When Enabled)</span>
+        </h2>
+        <div className="p-4 rounded-2xl bg-[#FAF6F0] border border-[#E8DEC9] text-sm sm:text-xs text-stone-700 leading-relaxed">
+          <strong>Current Site Status:</strong> TechSSP does <strong>not</strong> currently display Google AdSense advertisements or load any Google AdSense scripts in its active codebase. The disclosures below describe how advertising cookies work if and when Google AdSense is enabled on public pages in the future.
+        </div>
+        <ul className="list-disc pl-5 space-y-2 text-stone-600">
+          <li><strong>Third-Party Vendors &amp; Google Cookies:</strong> If Google AdSense is enabled, third-party vendors—including Google—use cookies to serve ads based on a visitor&apos;s prior visits to this website and/or other websites across the Internet.</li>
+          <li><strong>Personalized Advertising:</strong> Google&apos;s use of advertising cookies enables it and its partners to serve ads to visitors based on their visits to TechSSP and/or other sites on the Internet. Your on-device dashboard entries stored in <code className="bg-[#FAF8F5] px-1.5 py-0.5 rounded border border-stone-200 text-stone-800">localStorage</code> are never read by or transmitted to advertising vendors.</li>
+          <li><strong>How to Opt Out of Personalized Ads:</strong> Visitors may opt out of personalized advertising anytime by visiting{' '}
+            <a
+              href="https://adssettings.google.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#3D684A] font-semibold hover:underline"
+            >
+              Google Ads Settings
+            </a>
+            . Visitors may also opt out of a third-party vendor&apos;s use of cookies for personalized advertising by visiting{' '}
+            <a
+              href="https://www.aboutads.info/choices/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#3D684A] font-semibold hover:underline"
+            >
+              www.aboutads.info
+            </a>
+            .
+          </li>
+        </ul>
+      </section>
+
+      {/* 7. Section 5: Third-Party Services & Browser APIs */}
       <section className="space-y-4 text-sm text-stone-700 leading-relaxed">
         <h2 className="text-lg sm:text-xl font-bold text-stone-800 flex items-center gap-2">
           <Volume2 className="w-4 h-4 text-[#4A7C59] shrink-0" />
-          <span>4. External Scripts &amp; Web Browser APIs</span>
+          <span>5. External Scripts &amp; Web Browser APIs</span>
         </h2>
         <p>
-          Inspection of the HTML and application bundle confirms that the frontend loads <strong>no third-party analytics scripts, external font CDNs, or external API requests</strong> during normal browsing. Features rely strictly on standard browser APIs:
+          Inspection of the HTML and application bundle confirms that the frontend currently loads <strong>no third-party analytics scripts, external font CDNs, or external API requests</strong> during normal browsing. Features rely strictly on standard browser APIs:
         </p>
         <ul className="list-disc pl-5 space-y-2 text-stone-600">
           <li><strong>No External Analytics:</strong> Google Analytics, Meta Pixels, Hotjar, and similar trackers are not installed or loaded.</li>
-          <li><strong>Local Astronomical Calculations:</strong> Prayer times are calculated mathematically inside your browser's JavaScript engine using locally stored coordinates (defaulting to Karachi, Pakistan) without contacting external prayer APIs or requesting GPS geolocation.</li>
+          <li><strong>Local Astronomical Calculations:</strong> Prayer times are calculated mathematically inside your browser&apos;s JavaScript engine using locally stored coordinates (defaulting to Karachi, Pakistan) without contacting external prayer APIs or requesting GPS geolocation.</li>
           <li><strong>Synthesized Audio Chimes:</strong> Completion tones are generated locally using the HTML5 Web Audio API (<code className="bg-[#FAF8F5] px-1.5 py-0.5 rounded border border-stone-200 text-stone-800">AudioContext</code>) with no external audio downloads.</li>
-          <li><strong>Browser Notifications:</strong> If you explicitly grant permission, routine and prayer alerts trigger locally via the browser's <code className="bg-[#FAF8F5] px-1.5 py-0.5 rounded border border-stone-200 text-stone-800">Notification</code> API. You can revoke permission anytime in browser site settings.</li>
-          <li><strong>Clipboard &amp; Local File APIs:</strong> Contact copy buttons use <code className="bg-[#FAF8F5] px-1.5 py-0.5 rounded border border-stone-200 text-stone-800">navigator.clipboard.writeText</code> only when clicked, and Settings backup/restore uses client-side <code className="bg-[#FAF8F5] px-1.5 py-0.5 rounded border border-stone-200 text-stone-800">Blob</code> and <code className="bg-[#FAF8F5] px-1.5 py-0.5 rounded border border-stone-200 text-stone-800">FileReader</code> APIs without uploading files to any server.</li>
+          <li><strong>Browser Notifications:</strong> If you explicitly grant permission, routine and prayer alerts trigger locally via the browser&apos;s <code className="bg-[#FAF8F5] px-1.5 py-0.5 rounded border border-stone-200 text-stone-800">Notification</code> API. You can revoke permission anytime in browser site settings.</li>
+          <li><strong>Clipboard &amp; Local File APIs:</strong> The Contact Us copy button uses <code className="bg-[#FAF8F5] px-1.5 py-0.5 rounded border border-stone-200 text-stone-800">navigator.clipboard.writeText</code> (with a temporary local textarea copy fallback) only when clicked, and Settings backup/restore uses client-side <code className="bg-[#FAF8F5] px-1.5 py-0.5 rounded border border-stone-200 text-stone-800">Blob</code> and <code className="bg-[#FAF8F5] px-1.5 py-0.5 rounded border border-stone-200 text-stone-800">FileReader</code> APIs without uploading files to any server.</li>
         </ul>
       </section>
 
-      {/* 7. Section 5: How Users Can Manage or Delete Their Data */}
+      {/* 8. Section 6: How Users Can Manage or Delete Their Data */}
       <section className="space-y-4 text-sm text-stone-700 leading-relaxed">
         <h2 className="text-lg sm:text-xl font-bold text-stone-800 flex items-center gap-2">
           <Trash2 className="w-4 h-4 text-[#4A7C59] shrink-0" />
-          <span>5. How Users Can Manage, Export, or Delete Their Data</span>
+          <span>6. How Users Can Manage, Export, or Delete Their Data</span>
         </h2>
         <p>
           Because dashboard records remain in your browser, you control when they are exported or removed:
@@ -185,10 +224,10 @@ export const PrivacyPage: React.FC = () => {
         </div>
       </section>
 
-      {/* 8. Contact for Privacy Inquiries */}
+      {/* 9. Contact for Privacy Inquiries */}
       <section className="space-y-3 pt-4 text-sm text-stone-700 border-t border-[#EAE4D9] leading-relaxed">
         <h2 className="text-base font-bold text-stone-800">
-          6. Questions or Inquiries
+          7. Questions or Inquiries
         </h2>
         <p>
           If you have questions about our on-device storage model or wish to request deletion of prior email correspondence, please email us directly at <a href="mailto:hateemtahir4@gmail.com" className="text-[#3D684A] font-semibold hover:underline break-all inline-block py-0.5">hateemtahir4@gmail.com</a>, use our <Link to="/contact" className="text-[#3D684A] font-semibold hover:underline">Contact Us page</Link>, or review our <Link to="/terms" className="text-[#3D684A] font-semibold hover:underline">Terms of Service</Link>.

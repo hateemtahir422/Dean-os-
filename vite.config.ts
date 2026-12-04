@@ -4,10 +4,18 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig, type Plugin} from 'vite';
 import {getSecurityHeaders} from './src/utils/securityHeaders';
+import {
+  STATIC_PUBLIC_ROUTES,
+  PRODUCTION_SITE_URL,
+  normalizePathname,
+  normalizeSiteUrl,
+  applySeoToHtmlTemplate,
+  createAppShellHtml,
+} from './src/utils/seo';
 
 function seoDomainPlugin(): Plugin {
   const rawSiteUrl = (process.env.VITE_SITE_URL || '').trim().replace(/\/+$/, '');
-  const siteUrl = /^https?:\/\//i.test(rawSiteUrl) ? rawSiteUrl : 'https://techssp.com';
+  const siteUrl = /^https?:\/\//i.test(rawSiteUrl) ? rawSiteUrl : PRODUCTION_SITE_URL;
 
   const applyDomainToRobots = (content: string) => {
     const base = content.replace(/^Sitemap:.*$/gm, '').trimEnd();
@@ -57,6 +65,101 @@ function seoDomainPlugin(): Plugin {
   };
 }
 
+function ssgRoutingPlugin(): Plugin {
+  const rawSiteUrl = normalizeSiteUrl(process.env.VITE_SITE_URL);
+  const siteUrl = rawSiteUrl || PRODUCTION_SITE_URL;
+  const staticRouteSet = new Set(STATIC_PUBLIC_ROUTES);
+
+  return {
+    name: 'ssg-static-routes',
+    configureServer(server) {
+      server.middlewares.use(async (req, res, next) => {
+        if (req.method !== 'GET') return next();
+        const rawUrl = req.url || '/';
+        const reqPath = rawUrl.split('?')[0];
+        if (
+          reqPath.startsWith('/@') ||
+          reqPath.startsWith('/src/') ||
+          reqPath.startsWith('/node_modules/') ||
+          reqPath.includes('.')
+        ) {
+          return next();
+        }
+
+        const cleanPath = normalizePathname(reqPath);
+        const isPublicStaticRoute = staticRouteSet.has(cleanPath);
+        const isPrivateAppOrFallback =
+          cleanPath === '/app' ||
+          cleanPath === '/dashboard' ||
+          (!isPublicStaticRoute && cleanPath !== '/');
+
+        if (!isPublicStaticRoute && !isPrivateAppOrFallback) {
+          return next();
+        }
+
+        try {
+          const indexPath = path.resolve(__dirname, 'index.html');
+          const rawTemplate = fs.readFileSync(indexPath, 'utf8');
+          const template = await server.transformIndexHtml(rawUrl, rawTemplate);
+
+          let html: string;
+          if (isPublicStaticRoute) {
+            const { renderRoute } = (await server.ssrLoadModule('/src/entry-server.tsx')) as {
+              renderRoute: (urlPath: string) => string;
+            };
+            const appHtml = renderRoute(cleanPath);
+            html = applySeoToHtmlTemplate(template, cleanPath, appHtml, siteUrl);
+          } else {
+            html = createAppShellHtml(template, siteUrl);
+          }
+
+          res.statusCode = 200;
+          res.setHeader('Content-Type', 'text/html; charset=utf-8');
+          res.end(html);
+        } catch (err) {
+          server.ssrFixStacktrace(err as Error);
+          next(err);
+        }
+      });
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use((req, res, next) => {
+        if (req.method !== 'GET') return next();
+        const reqPath = (req.url || '/').split('?')[0];
+        if (reqPath.includes('.') || reqPath.startsWith('/assets/')) {
+          return next();
+        }
+
+        const distDir = path.resolve(__dirname, 'dist');
+        const cleanPath = normalizePathname(reqPath);
+
+        if (staticRouteSet.has(cleanPath)) {
+          const targetFile =
+            cleanPath === '/'
+              ? path.join(distDir, 'index.html')
+              : path.join(distDir, `${cleanPath.replace(/^\/+/, '')}.html`);
+          if (fs.existsSync(targetFile)) {
+            res.statusCode = 200;
+            res.setHeader('Content-Type', 'text/html; charset=utf-8');
+            res.end(fs.readFileSync(targetFile, 'utf8'));
+            return;
+          }
+        }
+
+        const appShellPath = path.join(distDir, 'app-shell.html');
+        if (fs.existsSync(appShellPath)) {
+          res.statusCode = 200;
+          res.setHeader('Content-Type', 'text/html; charset=utf-8');
+          res.end(fs.readFileSync(appShellPath, 'utf8'));
+          return;
+        }
+
+        next();
+      });
+    },
+  };
+}
+
 function securityHeadersPlugin(): Plugin {
   const devHeaders = getSecurityHeaders({isDev: true, enforceHttps: false});
   const previewHeaders = getSecurityHeaders({isDev: false, enforceHttps: false});
@@ -84,7 +187,7 @@ function securityHeadersPlugin(): Plugin {
 
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss(), seoDomainPlugin(), securityHeadersPlugin()],
+    plugins: [react(), tailwindcss(), seoDomainPlugin(), ssgRoutingPlugin(), securityHeadersPlugin()],
     build: {
       sourcemap: false,
     },
