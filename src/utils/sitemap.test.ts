@@ -39,7 +39,7 @@ test('robots.txt points crawlers to https://techssp.com/sitemap.xml', () => {
   assert.match(robots, /^Sitemap:\s*https:\/\/techssp\.com\/sitemap\.xml$/m);
 });
 
-test('vercel.json serves prerendered static routes directly, excludes sitemap/robots, and routes /app to /app-shell.html', () => {
+test('vercel.json serves prerendered static routes directly, excludes sitemap/robots, and routes /app to /app-shell', () => {
   const vercelPath = path.join(ROOT, 'vercel.json');
   const vercelConfig = JSON.parse(fs.readFileSync(vercelPath, 'utf8'));
 
@@ -50,17 +50,55 @@ test('vercel.json serves prerendered static routes directly, excludes sitemap/ro
 
   const appRewrite = vercelConfig.rewrites.find((r: { source: string }) => r.source === '/app');
   const dashboardRewrite = vercelConfig.rewrites.find((r: { source: string }) => r.source === '/dashboard');
-  assert.equal(appRewrite?.destination, '/app-shell.html');
-  assert.equal(dashboardRewrite?.destination, '/app-shell.html');
+  assert.equal(appRewrite?.destination, '/app-shell');
+  assert.equal(dashboardRewrite?.destination, '/app-shell');
 
   const fallbackRewrite = vercelConfig.rewrites[vercelConfig.rewrites.length - 1];
-  assert.equal(fallbackRewrite.destination, '/app-shell.html');
+  assert.equal(fallbackRewrite.destination, '/app-shell');
   assert.ok(fallbackRewrite.source.includes('sitemap\\.xml'));
   assert.ok(fallbackRewrite.source.includes('robots\\.txt'));
+  assert.ok(fallbackRewrite.source.includes('app-shell(?:\\.html)?$'));
   for (const article of ARTICLES) {
     assert.ok(
       fallbackRewrite.source.includes(article.slug),
       `vercel.json fallback rewrite must exclude prerendered article ${article.slug}`
+    );
+  }
+
+  // Verify fallback regex does NOT intercept any prerendered public route, asset, or /app-shell
+  const fallbackRegex = new RegExp(`^${fallbackRewrite.source}$`);
+  const excludedPaths = [
+    '/',
+    '/about',
+    '/about.html',
+    '/resources',
+    '/resources.html',
+    ...ARTICLES.map((a) => `/resources/${a.slug}`),
+    ...ARTICLES.map((a) => `/resources/${a.slug}.html`),
+    '/contact',
+    '/privacy',
+    '/terms',
+    '/sitemap.xml',
+    '/robots.txt',
+    '/assets/index-abc123.js',
+    '/favicon.ico',
+    '/app-shell',
+    '/app-shell.html',
+  ];
+  for (const p of excludedPaths) {
+    assert.equal(
+      fallbackRegex.test(p),
+      false,
+      `Fallback rewrite must NOT intercept ${p}`
+    );
+  }
+
+  // Verify fallback regex DOES match unknown SPA paths
+  for (const unknownPath of ['/unknown-page', '/resources/nonexistent-article']) {
+    assert.equal(
+      fallbackRegex.test(unknownPath),
+      true,
+      `Fallback rewrite must match unknown path ${unknownPath}`
     );
   }
 
