@@ -4,6 +4,7 @@ import {
   normalizeSiteUrl,
   normalizePathname,
 } from './seo';
+import { ARTICLES } from '../data/articles';
 
 export { PRODUCTION_SITE_URL, normalizeSiteUrl, normalizePathname };
 
@@ -15,7 +16,8 @@ export type PublicRoute =
   | 'contact'
   | 'privacy'
   | 'terms'
-  | 'app';
+  | 'app'
+  | 'not-found';
 
 export interface RouteState {
   path: string;
@@ -25,8 +27,11 @@ export interface RouteState {
 
 export function parsePath(pathname: string): RouteState {
   // Normalize trailing slash
-  const clean = pathname === '/' ? '/' : pathname.replace(/\/$/, '');
+  const clean = normalizePathname(pathname);
 
+  if (clean === '/') {
+    return { path: '/', route: 'home' };
+  }
   if (clean === '/app' || clean === '/dashboard') {
     return { path: clean, route: 'app' };
   }
@@ -37,8 +42,11 @@ export function parsePath(pathname: string): RouteState {
     return { path: clean, route: 'resources' };
   }
   if (clean.startsWith('/resources/')) {
-    const slug = clean.replace('/resources/', '');
-    return { path: clean, route: 'article', slug };
+    const slug = clean.slice('/resources/'.length);
+    if (ARTICLES.some((article) => article.slug === slug)) {
+      return { path: clean, route: 'article', slug };
+    }
+    return { path: clean, route: 'not-found' };
   }
   if (clean === '/contact') {
     return { path: clean, route: 'contact' };
@@ -49,7 +57,7 @@ export function parsePath(pathname: string): RouteState {
   if (clean === '/terms') {
     return { path: clean, route: 'terms' };
   }
-  return { path: '/', route: 'home' };
+  return { path: clean, route: 'not-found' };
 }
 
 export function navigate(to: string) {

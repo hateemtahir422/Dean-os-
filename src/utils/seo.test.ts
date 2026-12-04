@@ -89,3 +89,22 @@ test('createAppShellHtml generates an empty non-indexable shell for /app', () =>
   assert.ok(!shell.includes('<link rel="canonical"'));
   assert.ok(!shell.includes('application/ld+json'));
 });
+
+test('SSG 404 rendering produces branded 404 content with homepage link and noindex metadata', () => {
+  for (const path404 of ['/404', '/golden-corral-kids-prices-and-menu/', '/home/', '/hello-world/', '/product/mau-web-noi-that-3/17/']) {
+    const renderedBody = renderRoute(path404);
+    const html = applySeoToHtmlTemplate(
+      SAMPLE_TEMPLATE,
+      path404,
+      renderedBody,
+      PRODUCTION_SITE_URL
+    );
+
+    assert.ok(html.includes('Page not found'));
+    assert.ok(html.includes('href="/"'));
+    assert.ok(html.includes('<title>Page Not Found (404) | TechSSP</title>'));
+    assert.ok(html.includes('<meta name="robots" content="noindex, nofollow, noarchive" />'));
+    assert.ok(!html.includes('<link rel="canonical"'));
+    assert.ok(!html.includes('application/ld+json'));
+  }
+});

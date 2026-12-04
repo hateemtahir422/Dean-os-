@@ -14,6 +14,7 @@ import { ArticleDetailPage } from './pages/ArticleDetailPage';
 import { ContactPage } from './pages/ContactPage';
 import { PrivacyPage } from './pages/PrivacyPage';
 import { TermsPage } from './pages/TermsPage';
+import { NotFoundPage } from './pages/NotFoundPage';
 import { DashboardApp } from './components/DashboardApp';
 
 function AppContent() {
@@ -39,6 +40,7 @@ function AppContent() {
         {routeState.route === 'contact' && <ContactPage />}
         {routeState.route === 'privacy' && <PrivacyPage />}
         {routeState.route === 'terms' && <TermsPage />}
+        {routeState.route === 'not-found' && <NotFoundPage />}
       </main>
 
       <PublicFooter />

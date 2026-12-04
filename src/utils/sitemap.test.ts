@@ -39,68 +39,30 @@ test('robots.txt points crawlers to https://techssp.com/sitemap.xml', () => {
   assert.match(robots, /^Sitemap:\s*https:\/\/techssp\.com\/sitemap\.xml$/m);
 });
 
-test('vercel.json serves prerendered static routes directly, excludes sitemap/robots, and routes /app to /app-shell', () => {
+test('vercel.json serves prerendered static routes directly, rewrites /app and /dashboard to /app-shell, and has no catch-all soft-404 rewrite', () => {
   const vercelPath = path.join(ROOT, 'vercel.json');
   const vercelConfig = JSON.parse(fs.readFileSync(vercelPath, 'utf8'));
 
   assert.equal(vercelConfig.outputDirectory, 'dist');
   assert.equal(vercelConfig.cleanUrls, true);
   assert.equal(vercelConfig.trailingSlash, false);
-  assert.ok(Array.isArray(vercelConfig.rewrites) && vercelConfig.rewrites.length >= 3);
+  assert.ok(Array.isArray(vercelConfig.rewrites));
+  assert.equal(
+    vercelConfig.rewrites.length,
+    2,
+    'vercel.json must only rewrite /app and /dashboard so unknown URLs return genuine HTTP 404 via dist/404.html'
+  );
 
   const appRewrite = vercelConfig.rewrites.find((r: { source: string }) => r.source === '/app');
   const dashboardRewrite = vercelConfig.rewrites.find((r: { source: string }) => r.source === '/dashboard');
   assert.equal(appRewrite?.destination, '/app-shell');
   assert.equal(dashboardRewrite?.destination, '/app-shell');
 
-  const fallbackRewrite = vercelConfig.rewrites[vercelConfig.rewrites.length - 1];
-  assert.equal(fallbackRewrite.destination, '/app-shell');
-  assert.ok(fallbackRewrite.source.includes('sitemap\\.xml'));
-  assert.ok(fallbackRewrite.source.includes('robots\\.txt'));
-  assert.ok(fallbackRewrite.source.includes('app-shell(?:\\.html)?$'));
-  for (const article of ARTICLES) {
-    assert.ok(
-      fallbackRewrite.source.includes(article.slug),
-      `vercel.json fallback rewrite must exclude prerendered article ${article.slug}`
-    );
-  }
-
-  // Verify fallback regex does NOT intercept any prerendered public route, asset, or /app-shell
-  const fallbackRegex = new RegExp(`^${fallbackRewrite.source}$`);
-  const excludedPaths = [
-    '/',
-    '/about',
-    '/about.html',
-    '/resources',
-    '/resources.html',
-    ...ARTICLES.map((a) => `/resources/${a.slug}`),
-    ...ARTICLES.map((a) => `/resources/${a.slug}.html`),
-    '/contact',
-    '/privacy',
-    '/terms',
-    '/sitemap.xml',
-    '/robots.txt',
-    '/assets/index-abc123.js',
-    '/favicon.ico',
-    '/app-shell',
-    '/app-shell.html',
-  ];
-  for (const p of excludedPaths) {
-    assert.equal(
-      fallbackRegex.test(p),
-      false,
-      `Fallback rewrite must NOT intercept ${p}`
-    );
-  }
-
-  // Verify fallback regex DOES match unknown SPA paths
-  for (const unknownPath of ['/unknown-page', '/resources/nonexistent-article']) {
-    assert.equal(
-      fallbackRegex.test(unknownPath),
-      true,
-      `Fallback rewrite must match unknown path ${unknownPath}`
-    );
-  }
+  assert.equal(
+    vercelConfig.redirects,
+    undefined,
+    'vercel.json must not redirect legacy/unknown URLs to the homepage'
+  );
 
   const sitemapHeaderRule = vercelConfig.headers.find(
     (rule: { source: string }) => rule.source === '/sitemap.xml'

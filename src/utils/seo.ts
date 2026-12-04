@@ -200,12 +200,10 @@ export function getRouteMeta(
   }
 
   return {
-    title: 'TechSSP – Personal Growth & Daily Routine Platform',
-    description:
-      'Build calm daily routines, track a bad-habit streak separately, and stay consistent on your device with zero ads or signups.',
+    title: 'Page Not Found (404) | TechSSP',
+    description: 'The requested page could not be found on TechSSP.',
     type: 'website',
-    canonicalUrl: `${resolvedOrigin}/`,
-    structuredData: getHomeStructuredData(resolvedOrigin),
+    isPrivate: true,
   };
 }
 

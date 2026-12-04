@@ -88,14 +88,7 @@ function ssgRoutingPlugin(): Plugin {
 
         const cleanPath = normalizePathname(reqPath);
         const isPublicStaticRoute = staticRouteSet.has(cleanPath);
-        const isPrivateAppOrFallback =
-          cleanPath === '/app' ||
-          cleanPath === '/dashboard' ||
-          (!isPublicStaticRoute && cleanPath !== '/');
-
-        if (!isPublicStaticRoute && !isPrivateAppOrFallback) {
-          return next();
-        }
+        const isPrivateAppRoute = cleanPath === '/app' || cleanPath === '/dashboard';
 
         try {
           const indexPath = path.resolve(__dirname, 'index.html');
@@ -103,17 +96,26 @@ function ssgRoutingPlugin(): Plugin {
           const template = await server.transformIndexHtml(rawUrl, rawTemplate);
 
           let html: string;
+          let statusCode = 200;
+
           if (isPublicStaticRoute) {
             const { renderRoute } = (await server.ssrLoadModule('/src/entry-server.tsx')) as {
               renderRoute: (urlPath: string) => string;
             };
             const appHtml = renderRoute(cleanPath);
             html = applySeoToHtmlTemplate(template, cleanPath, appHtml, siteUrl);
-          } else {
+          } else if (isPrivateAppRoute) {
             html = createAppShellHtml(template, siteUrl);
+          } else {
+            const { renderRoute } = (await server.ssrLoadModule('/src/entry-server.tsx')) as {
+              renderRoute: (urlPath: string) => string;
+            };
+            const appHtml = renderRoute(cleanPath);
+            html = applySeoToHtmlTemplate(template, cleanPath, appHtml, siteUrl);
+            statusCode = 404;
           }
 
-          res.statusCode = 200;
+          res.statusCode = statusCode;
           res.setHeader('Content-Type', 'text/html; charset=utf-8');
           res.end(html);
         } catch (err) {
@@ -146,11 +148,21 @@ function ssgRoutingPlugin(): Plugin {
           }
         }
 
-        const appShellPath = path.join(distDir, 'app-shell.html');
-        if (fs.existsSync(appShellPath)) {
-          res.statusCode = 200;
+        if (cleanPath === '/app' || cleanPath === '/dashboard' || cleanPath === '/app-shell') {
+          const appShellPath = path.join(distDir, 'app-shell.html');
+          if (fs.existsSync(appShellPath)) {
+            res.statusCode = 200;
+            res.setHeader('Content-Type', 'text/html; charset=utf-8');
+            res.end(fs.readFileSync(appShellPath, 'utf8'));
+            return;
+          }
+        }
+
+        const notFoundPath = path.join(distDir, '404.html');
+        if (fs.existsSync(notFoundPath)) {
+          res.statusCode = 404;
           res.setHeader('Content-Type', 'text/html; charset=utf-8');
-          res.end(fs.readFileSync(appShellPath, 'utf8'));
+          res.end(fs.readFileSync(notFoundPath, 'utf8'));
           return;
         }
 

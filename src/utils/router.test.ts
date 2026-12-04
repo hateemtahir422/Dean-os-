@@ -35,6 +35,26 @@ test('router parsing: parses article slugs with parameters', () => {
   assert.strictEqual(result.slug, 'how-to-build-a-daily-routine-that-works');
 });
 
+test('router parsing: routes unknown and legacy URLs to not-found instead of home', () => {
+  const unknownPaths = [
+    '/golden-corral-kids-prices-and-menu/',
+    '/home/',
+    '/hello-world/',
+    '/product/mau-web-noi-that-3/17/',
+    '/resources/nonexistent-article',
+    '/404',
+  ];
+
+  for (const unknownPath of unknownPaths) {
+    const result = parsePath(unknownPath);
+    assert.strictEqual(
+      result.route,
+      'not-found',
+      `Expected ${unknownPath} to resolve to not-found, got ${result.route}`
+    );
+  }
+});
+
 test('articles repository: contains all 5 required articles with complete structured content', () => {
   assert.strictEqual(ARTICLES.length, 5);
 
