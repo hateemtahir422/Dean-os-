@@ -207,6 +207,59 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({ slug }) =>
                   );
                 }
 
+                if (
+                  lines.length >= 2 &&
+                  lines[0].trim().startsWith('|') &&
+                  /^\|[\s-|]+\|$/.test(lines[1].trim())
+                ) {
+                  const parseRow = (row: string) =>
+                    row
+                      .trim()
+                      .replace(/^\|/, '')
+                      .replace(/\|$/, '')
+                      .split('|')
+                      .map((cell) => cell.trim());
+
+                  const headers = parseRow(lines[0]);
+                  const rows = lines.slice(2).map(parseRow);
+
+                  return (
+                    <div
+                      key={bIdx}
+                      className="overflow-x-auto rounded-2xl border border-[#EBE4D8] bg-white shadow-2xs my-2"
+                    >
+                      <table className="w-full text-left border-collapse text-sm sm:text-[15px]">
+                        <thead className="bg-[#FAF6F0] border-b border-[#EBE4D8]">
+                          <tr>
+                            {headers.map((header, hIdx) => (
+                              <th
+                                key={hIdx}
+                                className="px-4 py-3 font-bold text-stone-800"
+                              >
+                                {renderInlineBold(header)}
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-[#F2ECE1]">
+                          {rows.map((cells, rIdx) => (
+                            <tr key={rIdx}>
+                              {cells.map((cell, cIdx) => (
+                                <td
+                                  key={cIdx}
+                                  className="px-4 py-3 text-stone-700 leading-relaxed"
+                                >
+                                  {renderInlineBold(cell)}
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  );
+                }
+
                 const standaloneBold = block.match(/^\*\*([^*]+)\*\*$/);
                 if (standaloneBold) {
                   return (

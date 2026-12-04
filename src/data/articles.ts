@@ -131,65 +131,52 @@ export const ARTICLES: Article[] = [
   {
     slug: 'how-to-break-bad-habits-and-replace-them',
     title: 'How to Break Bad Habits and Replace Them With Better Ones',
-    excerpt: 'Willpower alone rarely breaks an unwanted habit. Discover how to identify hidden triggers, substitute the reward, and track your streak separately for lasting behavioral change.',
-    metaDescription: 'Break bad habits and replace them with healthy routines using trigger swapping, physical friction, and honest non-punitive tracking.',
+    excerpt: 'Bad habits are not always easy to change. You might repeatedly check your phone, delay important tasks, snack when you are not hungry, or stay up later than you planned.',
+    metaDescription: 'Learn how to break bad habits by spotting triggers, understanding what rewards keep them going, adjusting your surroundings, and choosing realistic replacements.',
     category: 'Habit Building',
-    readTime: '7 min read',
+    readTime: '6 min read',
     publishedDate: 'November 2026',
-    takeaways: [
-      'Bad habits cannot be erased into an empty void; they must be thoughtfully replaced.',
-      'Every unwanted behavior satisfies a real emotional or physical need (stress relief, novelty, or decompression).',
-      'Adding physical friction to the bad habit breaks the automatic subconscious loop.',
-      'Keep habit cessation tracking strictly separate from daily productivity tasks to protect your self-worth.',
-    ],
+    takeaways: [],
     sections: [
       {
-        heading: '1. The Problem With Pure Prohibition: Why "Just Stop" Never Works',
-        body: 'When attempting to quit an unwanted habit—whether it is late-night phone doomscrolling, compulsive snacking, or chronic avoidance of difficult tasks—our standard strategy is sheer prohibition: "I must never do this again." Yet behavioral psychology consistently shows that white-knuckled suppression only heightens mental fixation. When you banish a behavior without providing an alternative outlet for the underlying tension, your willpower eventually drains and the habit returns with greater force.',
-        commonMistakes: [
-          'Relying solely on willpower without altering the environment.',
-          'Keeping the source of temptation within arm\'s reach.',
-          'Believing that a single slip-up means you are incapable of change.',
-        ],
+        heading: '',
+        body: 'Knowing that a habit is unhelpful does not automatically make it disappear. Often, the behavior has become part of your daily routine, and you repeat it without thinking.\n\nA more practical approach is to understand what triggers the habit, identify what you get from it, and find a healthier behavior that can meet the same need.\n\nHere is how to start changing habits without relying on willpower alone.',
       },
       {
-        heading: '2. Deconstructing the Habit Loop: Cue, Routine, and Reward',
-        body: 'Every automatic habit consists of three components: a Cue (the trigger that sparks the impulse), a Routine (the physical or digital behavior you perform), and a Reward (the emotional or neurochemical payoff your brain receives). Successful habit change preserves the cue and the reward, while inserting a harmless or positive routine in the middle.',
-        practicalSteps: [
-          'Identify the Cue: Pinpoint the precise time, location, emotional state, and preceding event when the urge occurs (e.g., feeling drained in bed at 10:45 PM).',
-          'Uncover the True Reward: Ask yourself what the bad habit actually provides. Doomscrolling is rarely about the news; it is about cognitive numbness and temporary escape from daytime pressure.',
-          'Design the Replacement Routine: Select an alternative action that provides calm decompression without the algorithmic addiction or blue light (such as a physical book, breathing exercises, or a warm cup of herbal tea).',
-        ],
-        practicalExample: {
-          scenario: 'A professional spends 75 minutes every night doomscrolling social media feeds in bed, waking up groggy with dry eyes and regretting lost sleep.',
-          implementation: 'They place the phone charger across the room in the hallway. On their bedside table, they place an engaging paperback fiction novel. When they get into bed, the cue (lying down) triggers opening the book. The brain receives the needed decompression and narrative escape, and they fall asleep naturally within 20 minutes.',
-        },
+        heading: '1. Identify What Triggers the Habit',
+        body: 'Before trying to stop a habit, pay attention to when it happens.\n\nHabits often follow recognizable patterns. A particular time, place, emotion, or situation can prompt you to repeat a behavior.\n\nFor example:\n\n- You check social media whenever you feel bored.\n- You snack while watching television.\n- You postpone work when a task feels confusing.\n- You reach for your phone whenever you wake up.\n\nFor a few days, notice what happens immediately before the habit.\n\nAsk yourself:\n\n- Where am I?\n- What am I doing?\n- How am I feeling?\n- What happened just before I started?\n\nYou do not need a complicated tracking system. A few notes can help you recognize patterns that you previously overlooked.',
       },
       {
-        heading: '3. Adding Friction to the Unwanted Behavior',
-        body: 'Unwanted habits flourish because modern apps and snacks are engineered to have zero friction. You can unlock your phone and begin scrolling within two seconds. By deliberately inserting physical delays and barriers, you force your conscious brain to wake up and make an intentional choice before the automated impulse finishes.',
-        practicalSteps: [
-          'Log out of social media apps and streaming accounts after every use.',
-          'Use device grayscale mode in the evening to make screen content visually unappealing.',
-          'Establish a mandatory 3-minute pause rule: whenever the craving hits, drink a full glass of water and wait three minutes before taking any action.',
-        ],
-        commonMistakes: [
-          'Assuming you will remember your good intentions in the heat of a strong craving.',
-          'Leaving easy access pathways intact and expecting discipline to prevail.',
-        ],
+        heading: '2. Understand What You Get From the Habit',
+        body: 'A habit usually provides something that makes you want to repeat it.\n\nChecking your phone might provide entertainment. Procrastinating might temporarily help you avoid stress. Eating a snack might offer comfort when you feel tired or bored.\n\nThis does not mean the behavior is beneficial in the long term. It simply helps explain why it continues.\n\nInstead of asking only, "Why can\'t I stop doing this?" ask, "What am I getting from this behavior?"\n\nUnderstanding the reason makes it easier to choose a replacement.\n\nFor example, if you scroll through your phone whenever you feel mentally tired, you might need a genuine break rather than another productivity rule.',
       },
       {
-        heading: '4. Why Habit Tracking Must Be Isolated From Daily Tasks',
-        body: 'A fundamental design principle of TechSSP is keeping the Bad Habit Streak Tracker completely independent from your daily routine checklist. If you miss a study session, that is merely an unfinished to-do item to handle tomorrow. If you slip on your target habit, you log an honest NO, note the trigger, and rebuild your streak. Isolating the habit tracker protects your overall confidence from catastrophic collapse.',
-        practicalSteps: [
-          'Log your habit status honestly once per day during your evening review.',
-          'When you answer YES, celebrate the quiet milestone without overconfidence.',
-          'If you slip, log NO calmly, analyze what environmental friction failed, adjust the setup, and start fresh the next morning.',
-        ],
+        heading: '3. Replace the Habit Instead of Leaving an Empty Space',
+        body: 'Simply telling yourself to stop a behavior can be difficult because the situation that triggered it may still exist.\n\nA replacement gives you another action to take when the familiar urge appears.\n\nConsider these examples:\n\n| Habit you want to change | Possible replacement |\n|---|---|\n| Checking your phone out of boredom | Take a short walk |\n| Snacking while watching TV | Prepare a planned snack or drink |\n| Delaying a difficult task | Work on its first small step |\n| Staying up scrolling | Put your phone away and begin your bedtime routine |\n\nThe replacement should be realistic and easy to perform.\n\nDo not choose an alternative that requires more effort than you can reasonably manage. If the new behavior feels too difficult, you may return to the old one.',
       },
       {
-        heading: '5. Conclusion: Rewiring Takes Patience, Not Punishment',
-        body: 'Breaking an unwanted habit is not an indictment of your character; it is a design problem in your daily environment. Adjust the friction, honor the underlying need with a healthy surrogate, and allow your new neurological pathways to strengthen day by day.',
+        heading: '4. Make the Unwanted Habit Less Convenient',
+        body: 'Your surroundings can make certain behaviors easier to repeat.\n\nIf your phone is always beside you, checking it requires almost no effort. If unhealthy snacks are constantly visible, you may reach for them without thinking.\n\nChange your environment to create a little distance between yourself and the unwanted behavior.\n\nYou could:\n\n- Keep your phone away from your workspace.\n- Turn off unnecessary notifications.\n- Avoid keeping distracting websites open.\n- Store tempting snacks somewhere less visible.\n- Prepare the materials needed for your replacement habit.\n\nThe goal is not to eliminate every temptation. It is to make the behavior less automatic and give yourself more time to choose what to do.',
+      },
+      {
+        heading: '5. Prepare for Cravings and Difficult Moments',
+        body: 'An urge to repeat a habit can feel strong, especially when you are stressed, bored, or tired.\n\nInstead of expecting the urge to disappear immediately, prepare a response.\n\nWhen it appears, pause for a moment. Notice what you are feeling and remind yourself of the alternative you chose.\n\nYou could step away from the situation, take a short break, drink some water, or begin another activity.\n\nYou do not need to treat every craving as an emergency or a personal failure. The important part is learning that you can experience an urge without automatically acting on it.\n\nIf the habit involves substance dependence, gambling, disordered eating, or another serious health concern, ordinary habit-change strategies may not be enough. Consider getting appropriate professional support.',
+      },
+      {
+        heading: '6. Make the New Behavior Easier to Repeat',
+        body: 'A replacement habit becomes more practical when you make it easy to remember and perform.\n\nConnect it to a situation you already recognize.\n\nFor example:\n\n- After finishing lunch, take a short walk.\n- When you sit down to work, place your phone out of reach.\n- When you feel the urge to procrastinate, work on the task for five minutes.\n- Before going to bed, leave your phone outside your immediate sleeping area.\n\nStart with one replacement behavior rather than trying to change several habits at once.\n\nGive yourself time to learn what works. If an alternative repeatedly feels unrealistic, adjust it instead of abandoning the entire effort.',
+      },
+      {
+        heading: '7. Handle Setbacks Without Giving Up',
+        body: 'Changing a habit is rarely a perfectly straight process.\n\nYou may return to an old behavior after a stressful day or forget to practice your replacement. That does not mean all your previous effort was wasted.\n\nWhen a setback happens, consider three things:\n\n1. What triggered the behavior?\n2. What made the replacement difficult?\n3. What small adjustment could help next time?\n\nUse the answer to improve your plan.\n\nAvoid responding by creating an extreme set of rules or blaming yourself. Return to the next opportunity to practice the new behavior.\n\nProgress comes from learning how to respond differently, not from expecting yourself to be perfect.',
+      },
+      {
+        heading: 'Frequently Asked Questions',
+        body: '**Can I change more than one bad habit at a time?**\n\nYou can, but starting with one habit is often easier. It allows you to understand its triggers and build a realistic replacement before taking on another change.\n\n**How long does it take to break a bad habit?**\n\nThere is no fixed timeline. It depends on the behavior, how frequently it happens, your environment, and how consistently you practice a replacement.\n\n**Why do I keep repeating habits I want to stop?**\n\nThe behavior may be connected to familiar situations, emotions, or rewards. Understanding those patterns can help you choose a more useful response.\n\n**Should I completely avoid situations that trigger bad habits?**\n\nSometimes avoiding a trigger is helpful, but it is not always practical. You can also change your surroundings or prepare a different response for situations you cannot avoid.',
+      },
+      {
+        heading: 'Final Thoughts',
+        body: 'Breaking a bad habit is not simply about telling yourself to stop. It is about understanding why the behavior happens and making a different response easier to choose.\n\nStart with one habit. Notice its triggers, understand what keeps it going, and choose a realistic replacement.\n\nYou may experience setbacks, but each one can teach you something useful. Keep adjusting your approach until the new behavior fits naturally into your life.',
       },
     ],
   },
@@ -327,7 +314,7 @@ export function countWords(text: string): number {
     .replace(/\*\*/g, '')
     .trim()
     .split(/\s+/)
-    .filter((word) => Boolean(word) && word !== '-').length;
+    .filter((word) => Boolean(word) && !/^[-|]+$/.test(word)).length;
 }
 
 /**
