@@ -235,66 +235,52 @@ export const ARTICLES: Article[] = [
   {
     slug: 'how-to-plan-your-day-without-feeling-overwhelmed',
     title: 'How to Plan Your Day Without Feeling Overwhelmed',
-    excerpt: 'Endless to-do lists create anxiety and paralysis. Learn the Rule of Three, how to time-block with breathing room, and how to end each day with peaceful clarity.',
-    metaDescription: 'Plan your day without feeling overwhelmed using the Rule of Three, realistic time blocking, buffer space, and calm evening reviews.',
+    excerpt: 'Some days, the hardest part of being productive is deciding where to start.',
+    metaDescription: 'Plan your day without feeling overwhelmed by clearing your mind, prioritizing urgent vs. important tasks, breaking work into smaller actions, and adjusting realistically.',
     category: 'Daily Routines',
     readTime: '5 min read',
     publishedDate: 'November 2026',
-    takeaways: [
-      'Long to-do lists scatter mental energy and generate background anxiety.',
-      'The Rule of Three forces healthy prioritization by focusing on exactly three high-impact outcomes.',
-      'Time-blocking with generous transition buffers prevents the frantic rush between tasks.',
-      'A structured 10-minute evening review closes today\'s mental ledger so you can sleep peacefully.',
-    ],
+    takeaways: [],
     sections: [
       {
-        heading: '1. The Paradox of the Mega-To-Do List',
-        body: 'Writing down fifteen to twenty tasks on a notepad or app provides a fleeting rush of ambition, but in practice, it paralyzes the brain. When everything appears urgent, your working memory becomes overwhelmed. You spend valuable mental bandwidth constantly deciding what to tackle next, and guilt lingers because you know you cannot possibly finish everything. True productivity is not about doing as many things as possible; it is about doing the right things with deep attention.',
-        commonMistakes: [
-          'Treating every incoming email, message, and chore as having equal priority.',
-          'Scheduling back-to-back blocks without accounting for human fatigue and transit.',
-          'Carrying unfinished tasks over day after day without questioning their necessity.',
-        ],
+        heading: '',
+        body: 'You may have work to finish, messages to answer, errands to complete, and personal responsibilities competing for your attention. When everything feels important, it becomes difficult to decide what deserves your time first.\n\nWriting a longer to-do list does not necessarily solve the problem. In fact, seeing too many unfinished tasks can make your day feel even more stressful.\n\nA better approach is to make a clear plan, identify your real priorities, and accept that not everything needs to happen today.\n\nHere are practical ways to plan your day without overwhelming yourself.',
       },
       {
-        heading: '2. The Rule of Three: Selecting Your Core Daily Focus',
-        body: 'Human cognitive capacity for intense, high-level analytical focus is limited to roughly 3 to 4 hours per day. By constraining your primary ambitions to exactly three meaningful outcomes each day, you align your expectations with biological reality.',
-        practicalSteps: [
-          'Each morning or the evening before, ask yourself: "If I could only accomplish three things today before clocking out, which three would make this day a clear win?"',
-          'Assign these three priority tasks to your morning and early-afternoon focus blocks.',
-          'Treat all other minor chores (inbox processing, light filing, quick errands) as secondary tasks that you only touch once the primary three are completed.',
-        ],
-        practicalExample: {
-          scenario: 'A freelance developer lists 14 tasks for Tuesday including fixing bugs, updating their website, redesigning logos, sorting old emails, studying a framework, and organizing their desk. By 3:00 PM they have only cleaned their desk and sorted emails, leaving the core client work untouched.',
-          implementation: 'They narrow their daily list to the Rule of Three: 1) Resolve the authentication bug (9:30–11:30 AM), 2) Send client update emails (1:00–2:00 PM), and 3) Study framework docs (2:00–3:00 PM). Minor chores are either batched into evening free time or eliminated. They finish the day with genuine accomplishments.',
-        },
+        heading: '1. Get Everything Out of Your Head',
+        body: 'Trying to remember every responsibility at once takes attention away from the work itself.\n\nBefore deciding what to do, write down everything currently occupying your mind.\n\nInclude work tasks, personal errands, appointments, household responsibilities, and anything else you need to remember.\n\nDo not worry about organizing the list immediately. The purpose is simply to create one place where you can see what needs attention.\n\nOnce everything is written down, you can begin separating urgent responsibilities from tasks that can wait.\n\nThis also makes it easier to notice when you have planned more than one person could reasonably complete in a day.',
       },
       {
-        heading: '3. Designing Time Blocks With Breathing Room',
-        body: 'A schedule that looks like a tightly packed grid with zero white space will inevitably cause anxiety. If a morning task runs twenty minutes over, every subsequent task is knocked off balance, leading to a frantic rush. Build breathing room directly into your day.',
-        practicalSteps: [
-          'Group similar tasks into coherent blocks rather than constantly switching contexts.',
-          'Leave 20 to 30 minutes of open white space between major blocks to rest, hydrate, and prepare.',
-          'Protect dedicated personal slots—such as meals, prayer, or light outdoor walking—with the same respect you give to work meetings.',
-        ],
-        commonMistakes: [
-          'Treating white space in your calendar as "wasted time" that needs to be filled with more work.',
-          'Multi-tasking across different projects during a single focus block.',
-        ],
+        heading: '2. Identify the Tasks That Matter Most',
+        body: 'Not every task deserves the same level of attention.\n\nSome responsibilities have deadlines. Others contribute to important long-term goals. Some may feel urgent simply because they are easy to notice.\n\nChoose a small number of tasks that would make the biggest difference if completed today.\n\nFor example, a student might prioritize preparing for an upcoming exam over reorganizing their entire desk. Someone running a business might prioritize responding to an important client or completing a critical project before checking less important notifications.\n\nAsk yourself:\n\n- Does this task have a real deadline?\n- What happens if I delay it?\n- Does it contribute to an important goal?\n- Can somebody else handle it?\n\nUse the answers to decide what deserves your attention first.',
       },
       {
-        heading: '4. The 10-Minute Evening Review: Closing Today\'s Ledger',
-        body: 'Subconscious anxiety and insomnia frequently stem from unclosed open loops. When you close your laptop with half-finished tasks and no plan for tomorrow, your brain stays in a state of low-grade alert all night. A brief evening reflection allows you to officially close the workday.',
-        practicalSteps: [
-          'Open your daily checklist and check off what you accomplished.',
-          'Calmly observe any incomplete items: decide whether to schedule them for tomorrow or discard them.',
-          'Write down tomorrow\'s Rule of Three priorities so you wake up with complete clarity and zero morning dread.',
-          'Shut down your workspace and transition fully into personal evening relaxation.',
-        ],
+        heading: '3. Separate Urgent Tasks From Important Tasks',
+        body: 'Urgency and importance are not always the same.\n\nAn urgent task needs attention soon, often because of a deadline or immediate consequence. An important task contributes to something meaningful, even if it does not need to be completed immediately.\n\nFor example, replying to a routine message may feel urgent because it appears on your phone. Working on an important project may matter more, even if nobody is reminding you about it.\n\nWhen planning your day, make room for both.\n\nHandle genuine deadlines, but do not let smaller interruptions consume all the time you need for meaningful work.\n\nThis distinction can help you avoid spending an entire day responding to other people\'s priorities while ignoring your own.',
       },
       {
-        heading: '5. Conclusion: Calm Planning Is True Self-Care',
-        body: 'Planning your day should bring relief and calm, not anxiety. When you limit your scope to three meaningful priorities, give yourself generous buffer space, and close the day with an evening review, productivity stops feeling like a treadmill and becomes a peaceful, sustainable daily companion.',
+        heading: '4. Break Large Tasks Into Smaller Actions',
+        body: 'A large task can feel overwhelming when you look at it as one enormous responsibility.\n\nInstead of writing "finish the project," identify the next actions required to move it forward.\n\nFor example:\n\n**Large task:** Prepare a business proposal.\n\n**Smaller actions:**\n\n- Write down the proposal\'s main objective.\n- Gather the necessary information.\n- Create a basic outline.\n- Draft the first section.\n- Review the completed draft.\n\nSmaller actions give you a clearer starting point and make progress easier to recognize.\n\nYou do not need to plan every detail before beginning. Identify the next useful step and start there.',
+      },
+      {
+        heading: '5. Be Realistic About Your Available Time',
+        body: 'One of the most common planning mistakes is assuming that every task will take less time than it actually does.\n\nA task that appears simple may require research, preparation, communication, or unexpected corrections.\n\nLeave enough room for these possibilities.\n\nIf your day already includes work, commuting, family responsibilities, or appointments, do not fill every remaining minute with additional tasks.\n\nAlso remember that you need time to eat, rest, and move between activities.\n\nA realistic plan is not an empty schedule. It is a plan that recognizes your actual limits.',
+      },
+      {
+        heading: '6. Know What to Do When Your Plans Change',
+        body: 'Even a well-organized day can change unexpectedly.\n\nA meeting may run late, a family responsibility may appear, or an important task may take longer than expected.\n\nWhen this happens, avoid trying to force the entire original plan into the remaining hours.\n\nLook at your unfinished tasks again.\n\nMove non-urgent work to another day, adjust the time available for smaller tasks, and protect the responsibilities that genuinely cannot wait.\n\nChanging your plan is not failing at planning. It is responding to new information.',
+      },
+      {
+        heading: '7. End the Day With a Short Review',
+        body: 'A few minutes of reflection can make the next day\'s planning easier.\n\nLook at what you completed and what remains unfinished.\n\nAsk yourself:\n\n- Which task made the biggest difference today?\n- What took longer than expected?\n- What can wait until another day?\n- What should receive my attention tomorrow?\n\nMove unfinished tasks to a suitable day rather than automatically copying your entire list forward.\n\nChoose the most important starting task for tomorrow so you do not have to make that decision from scratch in the morning.\n\nKeep the review short. It should help you clear your mind, not become another large task.',
+      },
+      {
+        heading: 'Frequently Asked Questions',
+        body: '**How many tasks should I plan for each day?**\n\nThere is no perfect number. Choose a manageable set of priorities based on their complexity and the time you actually have available.\n\n**What if everything feels important?**\n\nLook at deadlines, consequences, and long-term value. Identify what genuinely needs attention first and what can safely wait.\n\n**Should I finish every task on my to-do list?**\n\nNo. A to-do list is a planning tool, not a promise that everything must be completed in one day. Adjust it when your responsibilities or available time change.\n\n**How often should I plan my day?**\n\nA short review at the end of the previous day or at the beginning of the morning is usually enough. Choose whichever approach fits your schedule.',
+      },
+      {
+        heading: 'Final Thoughts',
+        body: 'Planning your day should reduce confusion, not create more pressure.\n\nWrite down your responsibilities, identify what matters most, and break large tasks into manageable actions. Leave room for unexpected events and accept that some work will need to wait.\n\nYou do not need to complete everything today. You need to make thoughtful decisions about what deserves your attention.\n\nA clear and realistic plan can help you make progress without treating every unfinished task as an emergency.',
       },
     ],
   },
