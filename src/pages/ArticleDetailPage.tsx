@@ -189,6 +189,24 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({ slug }) =>
                   );
                 }
 
+                if (lines.every((line) => /^\d+\.\s+/.test(line))) {
+                  return (
+                    <ol key={bIdx} className="space-y-2.5 pl-1">
+                      {lines.map((line, lIdx) => (
+                        <li
+                          key={lIdx}
+                          className="flex items-start gap-2.5 text-[15px] sm:text-base text-stone-700 leading-[1.75]"
+                        >
+                          <span className="w-5 h-5 rounded-full bg-[#EBF4EE] text-[#285737] flex items-center justify-center font-bold text-[11px] shrink-0 mt-1">
+                            {lIdx + 1}
+                          </span>
+                          <span>{renderInlineBold(line.replace(/^\d+\.\s+/, ''))}</span>
+                        </li>
+                      ))}
+                    </ol>
+                  );
+                }
+
                 const standaloneBold = block.match(/^\*\*([^*]+)\*\*$/);
                 if (standaloneBold) {
                   return (

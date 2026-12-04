@@ -79,60 +79,52 @@ export const ARTICLES: Article[] = [
   {
     slug: 'how-to-develop-self-discipline-without-motivation',
     title: 'How to Develop Self-Discipline Without Depending on Motivation',
-    excerpt: 'Motivation is a fickle feeling that disappears when work gets hard. Learn how to build reliable procedural discipline through environmental design and low-friction triggers.',
-    metaDescription: 'Develop lasting self-discipline without relying on motivation through smart environment design, low-friction starts, and daily systems.',
+    excerpt: 'Motivation can make it easier to start something, but it does not always stay with you. Some days you feel focused and ready to work. On other days, even a simple task feels difficult to begin.',
+    metaDescription: 'Develop self-discipline without depending on motivation by making commitments smaller, reducing friction, handling distractions, and adjusting realistically.',
     category: 'Self-Discipline',
     readTime: '6 min read',
     publishedDate: 'November 2026',
-    takeaways: [
-      'Motivation is an emotional state influenced by sleep, blood sugar, and stress; discipline is a procedural system.',
-      'Disciplined people do not have superhuman willpower; they reduce environmental friction for good choices and increase friction for bad ones.',
-      'Action produces motivation, not the other way around.',
-      'Lowering your initiation threshold to a five-minute start makes showing up nearly effortless.',
-    ],
+    takeaways: [],
     sections: [
       {
-        heading: '1. The Motivation Myth: Why Waiting to "Feel Like It" Keeps You Stuck',
-        body: 'We often believe that productive people possess an endless reservoir of drive and enthusiasm. In reality, motivation is a temporary neurological reaction to novelty or acute urgency. When you rely on feeling inspired to write, study, or handle client outreach, your output becomes as erratic as the weather. Self-discipline is the quiet decision to follow through on a commitment long after the initial excitement has faded.',
-        commonMistakes: [
-          'Waiting for the "right mood" or ideal conditions before opening your work.',
-          'Interpreting a lack of enthusiasm as a sign that you are in the wrong career or field.',
-          'Consuming endless motivational videos instead of taking the first physical step.',
-        ],
+        heading: '',
+        body: 'If you depend on feeling motivated before taking action, your progress can become inconsistent.\n\nSelf-discipline offers a more reliable approach. It means learning to follow through on important commitments even when you do not feel particularly enthusiastic. It does not mean being perfect, ignoring your limits, or forcing yourself to work constantly.\n\nThe goal is to make useful actions easier to repeat, even on ordinary days when motivation is low.',
       },
       {
-        heading: '2. Environmental Architecture: Replacing Willpower With Friction',
-        body: 'Every decision you make throughout the day drains mental energy. If you must use willpower to resist checking social media, ignore notifications, and find your study materials, you will exhaust yourself before you even begin. True discipline is engineered into your physical and digital surroundings before the workday starts.',
-        practicalSteps: [
-          'Prepare your workspace the night before: leave your notebook open to the exact page or your code editor to the relevant file.',
-          'Increase friction on distractions: place your phone in another room or inside a drawer before your focus block starts.',
-          'Establish a simple physical trigger to mark the start of work, such as putting on noise-cancelling headphones or filling a water glass.',
-        ],
-        practicalExample: {
-          scenario: 'An independent creator intends to write client proposals from 1:00 PM to 2:00 PM. Their smartphone sits right next to the keyboard, buzzing with group chat notifications. They spend 45 minutes answering messages and accomplish nothing.',
-          implementation: 'At 12:55 PM, they place the phone on silent in the kitchen. When they sit at the desk, only the proposal document is open on their screen. Without the visual cue and vibration, they complete two full proposals in 50 minutes.',
-        },
+        heading: '1. Stop Waiting to Feel Ready',
+        body: 'One common mistake is waiting for the right mood before starting a task.\n\nYou might tell yourself that you will study when you feel focused, exercise when you have more energy, or work on an important project when you feel inspired.\n\nSometimes that moment arrives. Often, it does not.\n\nInstead of waiting to feel ready, make the first action small enough that you can begin without much preparation.\n\nIf you need to write a report, open the document and write the first few sentences. If you need to study, review one page. If you want to exercise, begin with a short warm-up.\n\nStarting does not require you to finish the entire task immediately. It simply gives you a way to move forward.',
       },
       {
-        heading: '3. Lowering the Initiation Threshold (The 5-Minute Entry Rule)',
-        body: 'The greatest resistance occurs in the seconds immediately before starting. The human brain naturally exaggerates the discomfort of an upcoming task. Once you cross the threshold into motion, psychological resistance drops dramatically. The secret to discipline is making the entry point absurdly small.',
-        practicalSteps: [
-          'Reduce the initial requirement: commit to reading just one page, writing three bullet points, or reviewing one problem.',
-          'Tell yourself you are free to stop after five minutes if you genuinely wish to.',
-          'Celebrate the act of starting: the victory is showing up at the appointed time, regardless of how modest the initial output appears.',
-        ],
+        heading: '2. Make Your Commitments Smaller and Clearer',
+        body: 'Vague promises are difficult to follow.\n\nTelling yourself to become more productive, exercise regularly, or study harder does not explain exactly what you need to do.\n\nTurn those intentions into specific commitments.\n\nFor example:\n\n- Instead of "I will study more," choose a subject and a specific study session.\n- Instead of "I will exercise regularly," decide which days you will take a walk or work out.\n- Instead of "I will work on my business," choose one task that moves a project forward.\n\nKeep the commitment realistic. A plan that requires an unrealistic amount of effort is more likely to be abandoned.\n\nIt is better to complete a manageable commitment consistently than to repeatedly fail at an ambitious one.',
       },
       {
-        heading: '4. Tracking Action Over Emotion',
-        body: 'When reviewing your day, measure what you physically did rather than how you felt while doing it. A study session conducted while feeling sluggish and uninspired still counts 100% toward your mastery. Separating your identity from transient moods is the foundation of emotional resilience.',
-        commonMistakes: [
-          'Discounting solid work because it felt tedious or uninspiring.',
-          'Allowing a single low-energy day to derail your long-term plan.',
-        ],
+        heading: '3. Reduce the Friction That Makes Tasks Difficult',
+        body: 'Sometimes procrastination is not caused by a lack of discipline. The task simply has too many obstacles between you and getting started.\n\nConsider what makes the activity harder than it needs to be.\n\nIf your phone distracts you while studying, put it somewhere out of reach. If you waste time looking for work materials, prepare them beforehand. If starting a workout feels inconvenient, arrange your clothes and equipment in advance.\n\nYou can also make the first step easier by preparing it the night before.\n\nFor example, a student could leave their textbook open to the next chapter. Someone working on a business project could write down the next action before finishing for the day.\n\nSmall changes to your environment can reduce the number of decisions you need to make.',
       },
       {
-        heading: '5. Conclusion: Discipline Is Freedom in Disguise',
-        body: 'When you no longer depend on motivation, you gain true personal autonomy. You show up because you made a calm promise to yourself. By designing a clean environment and taking small initial steps, discipline transforms from an exhausting battle into a peaceful daily habit.',
+        heading: '4. Learn to Handle Distractions and Discomfort',
+        body: 'Discipline becomes important when something more enjoyable competes with the task you planned to complete.\n\nYou might want to check social media, watch another video, or postpone a difficult assignment.\n\nRather than expecting yourself to resist every distraction through willpower, create a simple plan.\n\nDuring an important task, keep unnecessary notifications off and work in a place where interruptions are less likely.\n\nWhen you feel the urge to stop, pause and ask yourself whether you genuinely need a break or simply want to avoid the uncomfortable part of the task.\n\nIf you need a break, take one. If you are avoiding the task, try working for another five minutes before deciding what to do next.\n\nThe purpose is not to eliminate every distraction. It is to become more deliberate about how you respond to them.',
+      },
+      {
+        heading: '5. Keep Promises to Yourself, but Allow Room for Reality',
+        body: 'Self-discipline grows when your actions begin to match your commitments.\n\nHowever, this does not mean every plan must be completed regardless of circumstances.\n\nIllness, emergencies, unexpected responsibilities, and exhaustion can make your original plan unsuitable.\n\nOn difficult days, use a smaller version of your commitment.\n\nFor example, if you planned to study for an hour but have very little time, review your notes for ten minutes. If you cannot complete your usual workout, take a short walk if you are able.\n\nThis approach helps you maintain continuity without pretending that every day will be the same.\n\nWhen circumstances genuinely prevent you from following through, adjust your plan rather than blaming yourself.',
+      },
+      {
+        heading: '6. Review Your Progress Instead of Judging Yourself',
+        body: 'If you want to become more disciplined, pay attention to your actions.\n\nAt the end of the day, ask yourself three simple questions:\n\n- What commitment did I complete?\n- What made it difficult to follow through?\n- What can I change to make tomorrow easier?\n\nBe honest about the answers.\n\nIf you repeatedly postpone a task, investigate why. Perhaps the task is unclear, too large, scheduled at an unsuitable time, or competing with too many distractions.\n\nDo not use a missed commitment as proof that you lack discipline. Use it as information that helps you improve your approach.\n\nA simple weekly review can help you notice patterns and make better decisions.',
+      },
+      {
+        heading: '7. What to Do When You Lose Consistency',
+        body: 'Everyone has periods when their effort becomes inconsistent. The important part is how you respond.\n\nAvoid trying to compensate for several missed days by suddenly creating a much stricter schedule.\n\nThat usually adds pressure without addressing the original problem.\n\nInstead:\n\n1. Choose one important commitment to restart.\n2. Make its first step small.\n3. Identify what interrupted your previous attempt.\n4. Remove one obstacle if possible.\n5. Return to a manageable level of effort.\n\nYou do not need to rebuild your entire life after a difficult week. Start with one action you can reasonably complete.',
+      },
+      {
+        heading: 'Frequently Asked Questions',
+        body: '**Can self-discipline be learned?**\n\nYes. You can develop it by practicing manageable commitments, reducing distractions, and learning how to respond when tasks become uncomfortable.\n\n**Is self-discipline more important than motivation?**\n\nThey serve different purposes. Motivation can help you begin, while discipline helps you continue when enthusiasm changes. Both can be useful.\n\n**How do I become disciplined when I feel lazy?**\n\nStart by identifying one small action you can complete. Avoid waiting for a sudden change in mood before beginning.\n\n**What if I keep breaking promises to myself?**\n\nMake your commitments smaller and more realistic. Then examine what is preventing you from following through and adjust your approach.\n\n**Does being disciplined mean working all the time?**\n\nNo. Rest, sleep, and personal responsibilities matter. Discipline also means recognizing when you need to recover and adjust your expectations.',
+      },
+      {
+        heading: 'Final Thoughts',
+        body: 'Self-discipline is not about having unlimited willpower or feeling motivated every day. It is about making realistic commitments and learning to follow through on them.\n\nStart small, reduce unnecessary obstacles, and pay attention to what makes consistency difficult.\n\nYou will not get everything right every day. What matters is building the ability to return to the actions that support your goals.',
       },
     ],
   },
