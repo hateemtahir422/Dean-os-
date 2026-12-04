@@ -146,15 +146,70 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({ slug }) =>
 
       {/* Structured Sections with Proper Heading Hierarchy */}
       <div className="space-y-10">
-        {article.sections.map((sec, idx) => (
-          <section key={idx} className="space-y-4 pt-2">
-            <h2 className="text-xl sm:text-2xl font-bold text-stone-800 tracking-tight leading-snug">
-              {sec.heading}
-            </h2>
+        {article.sections.map((sec, idx) => {
+          const blocks = sec.body.split(/\n\n+/).filter(Boolean);
 
-            <p className="text-[15px] sm:text-base text-stone-700 leading-[1.75] font-normal">
-              {sec.body}
-            </p>
+          const renderInlineBold = (text: string) => {
+            const match = text.match(/^\*\*([^*]+)\*\*(?:\s+([\s\S]*))?$/);
+            if (!match) return text;
+            const [, boldPart, rest] = match;
+            if (!rest) {
+              return <strong className="font-bold text-stone-800">{boldPart}</strong>;
+            }
+            return (
+              <>
+                <strong className="font-semibold text-stone-800">{boldPart}</strong> {rest}
+              </>
+            );
+          };
+
+          return (
+            <section key={idx} className="space-y-4 pt-2">
+              {sec.heading && (
+                <h2 className="text-xl sm:text-2xl font-bold text-stone-800 tracking-tight leading-snug">
+                  {sec.heading}
+                </h2>
+              )}
+
+              {blocks.map((block, bIdx) => {
+                const lines = block.split('\n');
+                if (lines.every((line) => line.startsWith('- '))) {
+                  return (
+                    <ul key={bIdx} className="space-y-2 pl-1">
+                      {lines.map((line, lIdx) => (
+                        <li
+                          key={lIdx}
+                          className="flex items-start gap-2.5 text-[15px] sm:text-base text-stone-700 leading-[1.75]"
+                        >
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#4A7C59] mt-2.5 shrink-0" />
+                          <span>{renderInlineBold(line.slice(2))}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  );
+                }
+
+                const standaloneBold = block.match(/^\*\*([^*]+)\*\*$/);
+                if (standaloneBold) {
+                  return (
+                    <h3
+                      key={bIdx}
+                      className="text-base sm:text-lg font-bold text-stone-800 tracking-snug pt-2"
+                    >
+                      {standaloneBold[1]}
+                    </h3>
+                  );
+                }
+
+                return (
+                  <p
+                    key={bIdx}
+                    className="text-[15px] sm:text-base text-stone-700 leading-[1.75] font-normal"
+                  >
+                    {renderInlineBold(block)}
+                  </p>
+                );
+              })}
 
             {/* Common Mistakes to Avoid (if present) */}
             {sec.commonMistakes && sec.commonMistakes.length > 0 && (
@@ -212,7 +267,8 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({ slug }) =>
               </div>
             )}
           </section>
-        ))}
+          );
+        })}
       </div>
 
       {/* Return to Resources Button */}

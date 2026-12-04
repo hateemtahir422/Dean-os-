@@ -27,65 +27,52 @@ export const ARTICLES: Article[] = [
   {
     slug: 'how-to-build-a-daily-routine-that-works',
     title: 'How to Build a Daily Routine That Actually Works',
-    excerpt: 'A grounded, practical approach to designing a daily routine that fits your real energy limits, absorbs interruptions, and lasts long-term.',
-    metaDescription: 'Learn how to build a daily routine that actually works using anchor pillars, buffer blocks, and calm recovery from unexpected delays.',
+    excerpt: 'A good daily routine should make your life easier, not fill every hour with tasks. Yet many people create schedules that look perfect on paper and become difficult to follow after just a few days.',
+    metaDescription: 'Build a daily routine that actually works by starting with your real responsibilities, using daily anchors, matching tasks to energy, and planning for disruptions.',
     category: 'Daily Routines',
     readTime: '6 min read',
     publishedDate: 'November 2026',
-    takeaways: [
-      'Most daily routines collapse because they are designed for an idealized life rather than real human energy.',
-      'Anchoring your schedule to 2–3 fixed daily pillars eliminates constant mental negotiation.',
-      'Intentional 30-minute buffer blocks protect your momentum when tasks run over.',
-      'When an unexpected interruption happens, rejoin your routine at the next slot instead of abandoning the day.',
-    ],
+    takeaways: [],
     sections: [
       {
-        heading: '1. The High-Intensity Trap: Why Most Routines Fail on Day Three',
-        body: 'Most people attempt to fix an unstructured life through an overnight overhaul. We resolve to wake up two hours earlier, study for five consecutive hours, exercise vigorously, and eliminate all leisure. For two or three days, adrenaline and novelty carry us forward. But by the fourth day, accumulated fatigue strikes, an unexpected delay occurs, and the fragile schedule shatters. The fatal error is designing a routine for our highest-energy day instead of designing for an ordinary, imperfect day.',
-        commonMistakes: [
-          'Scheduling every minute of the day with zero margin for transition or delays.',
-          'Copying someone else\'s intense routine without considering personal obligations or energy patterns.',
-          'Viewing a single delayed task as a failure of the entire day.',
-        ],
+        heading: '',
+        body: 'The problem is often that the routine is built around an ideal day rather than real life. Work takes longer than expected, family responsibilities appear, energy changes, and unexpected problems interrupt the plan.\n\nA routine that actually works needs to be realistic, flexible, and simple enough to repeat. Here is how to build one that supports your responsibilities without making your day feel controlled by a timetable.',
       },
       {
-        heading: '2. The Anchor Method: Building Around 3 Fixed Pillars',
-        body: 'Rather than micro-managing twelve different time slots, anchor your routine around three consistent events that already happen every single day: waking up, a primary work or study block, and your evening shutdown. When these three pillars are stable, the rest of your day naturally aligns around them without excessive cognitive effort.',
-        practicalSteps: [
-          'Choose your morning anchor: Wake up at a consistent hour (such as 8:30 AM) and complete a simple hydration and freshen-up ritual before opening any apps.',
-          'Choose your core focus anchor: Protect a dependable 2-hour window (such as 9:30–11:30 AM) dedicated strictly to your most critical study or project task.',
-          'Choose your evening anchor: Designate a 15-minute wind-down window (such as 10:30 PM) to check off completed items, record reflections, and close your device.',
-        ],
-        practicalExample: {
-          scenario: 'A student creates a rigid 16-item daily schedule starting at 6:00 AM. After sleeping poorly on Tuesday, they wake up at 8:00 AM, feel demoralized, and spend the entire afternoon unproductive.',
-          implementation: 'They replace the rigid schedule with three anchors: 8:30 AM Wake/Hydrate, 9:30–11:30 AM Deep Study, and 10:30 PM Evening Review. Even after a rough night, they wake up at 8:30 AM, step cleanly into their morning study anchor, and save the day\'s progress.',
-        },
+        heading: '1. Start With Your Actual Responsibilities',
+        body: 'Before choosing a wake-up time or adding habits, understand what your day already requires.\n\nThink about the commitments you cannot easily change. These might include work, school, childcare, meals, commuting, household responsibilities, or regular appointments.\n\nWrite down the most important fixed commitments first. Then look at the time that remains.\n\nFor example, a student who attends classes in the morning should not copy a routine designed for someone who works from home. A parent with young children may need a different morning plan every day.\n\nYour routine should fit your circumstances instead of forcing you to live according to somebody else\'s schedule.\n\n**Try this:** Write down your three most important daily responsibilities. Build your routine around those before adding anything else.',
       },
       {
-        heading: '3. Adding Buffer Blocks to Protect Your Momentum',
-        body: 'A realistic routine treats interruptions as a certainty rather than a surprise. Phone calls run long, family members need assistance, and complex assignments take more time than anticipated. By deliberately inserting unstructured buffer blocks between demanding tasks, your routine absorbs shocks without collapsing.',
-        practicalSteps: [
-          'Insert a 30-to-45 minute buffer after high-concentration blocks to decompress, eat, or handle small logistical items.',
-          'Never schedule demanding analytical or creative work during designated buffer windows.',
-          'If your morning task finishes on time, use the buffer for a peaceful walk, prayer, or light stretching.',
-        ],
-        commonMistakes: [
-          'Filling open buffer slots with new urgent tasks instead of letting your mind recover.',
-          'Working through scheduled meal or rest times, leading to severe afternoon brain fog.',
-        ],
+        heading: '2. Build Your Routine Around Anchors',
+        body: 'An anchor is an activity that already happens at a fairly predictable time. It gives your routine a natural starting point.\n\nExamples include:\n\n- Waking up.\n- Eating breakfast.\n- Starting work or classes.\n- Having lunch.\n- Finishing work.\n- Going to bed.\n\nAttach small habits to these existing activities.\n\nFor example, you could review your priorities after breakfast, take a short walk after lunch, or prepare your clothes after dinner.\n\nThis is often easier than creating several new time slots because you are connecting new behaviors to activities that already belong in your day.\n\nStart with two or three useful habits. Once they become easier to repeat, consider adding another.',
       },
       {
-        heading: '4. How to Handle Disruptions Without Starting Over',
-        body: 'The all-or-nothing mindset is the single greatest enemy of daily consistency. When life disrupts a scheduled block, the instinct is to declare the day ruined and promise to "start fresh on Monday." A durable routine is like a train schedule: if you miss the 10:00 AM departure, you do not cancel your entire trip; you simply catch the 1:00 PM train.',
-        practicalSteps: [
-          'Acknowledge the disruption neutrally without self-criticism or frustration.',
-          'Do not attempt to cram four missed hours into your evening, which guarantees burnout and poor sleep.',
-          'Immediately look at your schedule and step into whatever task is assigned to the current hour.',
-        ],
+        heading: '3. Match Important Tasks to Your Energy',
+        body: 'Not every hour of the day feels the same. Some people concentrate best in the morning, while others become more productive later.\n\nPay attention to when you naturally feel alert and when your energy usually drops.\n\nTry placing demanding tasks during your stronger concentration periods. Leave simpler activities, such as organizing files or responding to routine messages, for times when you have less energy.\n\nFor example, if you focus better in the morning, use that time for studying, writing, or important work. If evenings are your strongest period, adjust your schedule accordingly.\n\nYou do not need to become a morning person to build a productive routine. You need to understand your own working patterns.',
       },
       {
-        heading: '5. Conclusion: Sustainable Progress Beats Sporadic Intensity',
-        body: 'A routine that works is not a test of endurance; it is a supportive framework that eliminates decision fatigue. Focus on showing up for your anchor pillars, protect your buffer times, and allow your daily consistency to compound quietly over weeks and months.',
+        heading: '4. Leave Room for Unexpected Events',
+        body: 'A routine with no flexibility can fall apart as soon as something takes longer than expected.\n\nIf you schedule every minute, a delayed meeting or an unexpected responsibility can disrupt the rest of your day.\n\nInstead, leave some open space between important activities. Avoid assuming that every task will take exactly the amount of time you expect.\n\nFor example, if you think a task will take one hour, do not immediately schedule another demanding task with no break afterward.\n\nAlso decide which activities can be moved if your day becomes busy.\n\nA flexible routine is not an excuse to avoid responsibilities. It is a way to make your plan realistic enough to survive ordinary interruptions.',
+      },
+      {
+        heading: '5. Create a Simple Morning and Evening Routine',
+        body: 'Your morning and evening habits can help give your day structure. They do not need to be complicated.\n\nA practical morning routine might include:\n\n- Getting out of bed.\n- Washing up and getting dressed.\n- Drinking water and having breakfast.\n- Reviewing your most important task.\n- Starting your first responsibility.\n\nYour evening routine should make the following day easier.\n\nYou might prepare your clothes, organize your workspace, check tomorrow\'s commitments, and reduce distractions before bedtime.\n\nAvoid filling these routines with too many habits. If your morning takes an hour to complete before you can start your actual responsibilities, it may be unnecessarily complicated.\n\nChoose activities that genuinely help you.',
+      },
+      {
+        heading: '6. Know What to Do When Your Routine Falls Apart',
+        body: 'Missing a habit does not mean your routine has failed.\n\nYou might wake up late, become sick, face an urgent responsibility, or simply have a difficult day. These things happen.\n\nThe mistake is treating one missed day as a reason to abandon the entire plan.\n\nInstead, create a smaller version of your routine for difficult days.\n\nFor example:\n\n- If you cannot complete a full workout, take a short walk.\n- If you cannot study for an hour, review your notes for ten minutes.\n- If you cannot complete your full evening routine, prepare one important thing for tomorrow.\n\nThe goal is not to perform perfectly every day. It is to maintain a reasonable connection with the habits that matter.\n\nWhen you return to your normal schedule, continue without trying to compensate for every missed activity.',
+      },
+      {
+        heading: '7. Build and Adjust Your Routine One Week at a Time',
+        body: 'Do not try to change your entire lifestyle overnight. Give yourself a simple starting plan.\n\n**Day 1:** Write down your fixed responsibilities and commitments.\n\n**Day 2:** Identify your most important daily task.\n\n**Day 3:** Choose two small habits to attach to existing activities.\n\n**Day 4:** Notice when your energy is highest and lowest.\n\n**Day 5:** Add some flexibility to your schedule.\n\n**Day 6:** Prepare a simple morning or evening routine.\n\n**Day 7:** Review what worked and what felt unrealistic.\n\nAfter the first week, keep the habits that helped and adjust the ones that created unnecessary pressure.\n\nA routine should improve as you learn more about your own needs.',
+      },
+      {
+        heading: 'Frequently Asked Questions',
+        body: '**How many habits should I include in my daily routine?**\n\nStart with two or three. Adding too many habits at once can make your routine difficult to maintain.\n\n**Should I wake up early to be productive?**\n\nNot necessarily. A consistent schedule that fits your responsibilities and sleep needs is more useful than waking up early simply because other people do.\n\n**How long does it take to build a routine?**\n\nThere is no universal timeline. It depends on the habit, your circumstances, and how consistently you practice it. Focus on repetition rather than a fixed number of days.\n\n**What should I do if I miss a day?**\n\nReturn to your routine when you can. Do not treat one missed day as a reason to stop.\n\n**Should I follow the same routine every day?**\n\nYour main habits can stay consistent, but your schedule may need to change depending on work, family responsibilities, energy, and other commitments.',
+      },
+      {
+        heading: 'Final Thoughts',
+        body: 'A useful daily routine is not the one with the most activities or the strictest timetable. It is the one that helps you manage your responsibilities while leaving enough room for real life.\n\nStart with what already matters, add a few manageable habits, and adjust your plan when something is not working.\n\nYou do not need a perfect day to make progress. You need a routine you can realistically return to, day after day.',
       },
     ],
   },
@@ -344,7 +331,11 @@ export const ARTICLES: Article[] = [
 ];
 
 export function countWords(text: string): number {
-  return text.trim().split(/\s+/).filter(Boolean).length;
+  return text
+    .replace(/\*\*/g, '')
+    .trim()
+    .split(/\s+/)
+    .filter((word) => Boolean(word) && word !== '-').length;
 }
 
 /**
