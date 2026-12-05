@@ -70,7 +70,7 @@ export const HomePage: React.FC = () => {
             <Shield className="w-4 h-4 text-[#4A7C59]" /> Private on Your Device
           </span>
           <span className="flex items-center gap-1.5">
-            <Smile className="w-4 h-4 text-[#4A7C59]" /> Zero Ads or Telemetry
+            <Smile className="w-4 h-4 text-[#4A7C59]" /> Privacy-First Experience
           </span>
         </div>
       </section>
