@@ -171,6 +171,18 @@ export const PrivacyPage: React.FC = () => {
             .
           </li>
         </ul>
+        <p className="text-stone-600">
+          For more information about how Google uses information from websites and apps that use its services, please visit Google&apos;s explanation:{' '}
+          <a
+            href="https://policies.google.com/technologies/partner-sites"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#3D684A] font-semibold hover:underline"
+          >
+            How Google uses data when you use our partners&apos; sites or apps
+          </a>
+          .
+        </p>
       </section>
 
       {/* 7. Section 5: Third-Party Services & Browser APIs */}
