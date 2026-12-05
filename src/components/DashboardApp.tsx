@@ -326,7 +326,7 @@ export const DashboardApp: React.FC<DashboardAppProps> = ({ onBackToPublicSite }
               </div>
               <div>
                 <h3 className="text-lg font-bold text-stone-800 tracking-tight">
-                  Welcome to TechSSP
+                  Welcome to Routine OS
                 </h3>
                 <p className="text-xs text-stone-500">
                   A calm, mindful routine & habit companion
@@ -335,22 +335,29 @@ export const DashboardApp: React.FC<DashboardAppProps> = ({ onBackToPublicSite }
             </div>
 
             <p className="text-xs text-stone-600 leading-relaxed">
-              Let's personalize your daily greetings. What is your preferred name? You can customize your schedule and preferences anytime in Settings.
+              Let's make your day more productive. Enter your name to personalize your dashboard and start organizing your tasks, tracking your habits, and building better daily routines.
             </p>
 
             <form onSubmit={handleCompleteOnboarding} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-stone-700 mb-1.5">
-                  Your Name
+                <label
+                  htmlFor="onboarding-name-input"
+                  className="block text-xs font-semibold text-stone-700 mb-1.5"
+                >
+                  Your Name or Nickname
                 </label>
                 <input
+                  id="onboarding-name-input"
                   type="text"
                   autoFocus
                   value={onboardingName}
                   onChange={(e) => setOnboardingName(e.target.value)}
-                  placeholder="Enter your name (e.g. Alex, Sarah...)"
+                  placeholder="Enter your name or nickname"
                   className="w-full bg-[#FAF8F5] border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm text-stone-800 focus:outline-none focus:border-[#4A7C59] focus:ring-1 focus:ring-[#4A7C59]"
                 />
+                <p className="mt-1.5 text-[11px] text-stone-500">
+                  Feel free to use a nickname instead of your real name.
+                </p>
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
