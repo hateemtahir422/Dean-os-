@@ -62,7 +62,7 @@ export const TermsPage: React.FC = () => {
           <span>2. Acceptable Website Usage</span>
         </h2>
         <p>
-          You agree to use TechSSP only for lawful, personal, and non-commercial productivity purposes. When accessing our services, you agree not to:
+          You agree to use TechSSP for lawful productivity and personal organization purposes. When accessing our services, you agree not to:
         </p>
         <ul className="list-disc pl-5 space-y-1.5 text-stone-600">
           <li>Attempt to disrupt, compromise, or circumvent the operation, security, or integrity of the website or hosting infrastructure.</li>
@@ -79,7 +79,7 @@ export const TermsPage: React.FC = () => {
           <span>3. Local Data Responsibility & Intellectual Property</span>
         </h2>
         <p>
-          <strong>Your Data:</strong> Because all checklist items, notes, and habit records are stored purely on your local device, you maintain 100% ownership over your personal data. TechSSP cannot access, alter, or recover your local records if you clear your browser cache or reset your device. We encourage you to download periodic JSON backups via Settings.
+          <strong>Your Data:</strong> Because all checklist items, notes, and habit records are stored purely on your local device, you maintain 100% ownership over your personal data. TechSSP cannot access, alter, or recover your local records if you clear your browser cache or reset your device. TechSSP does not guarantee the availability, preservation, or recovery of information stored in your browser. You are responsible for maintaining your own backups of important data. We encourage you to download periodic JSON backups via Settings.
         </p>
         <p>
           <strong>Platform Intellectual Property:</strong> All original articles, guides, site layouts, graphics, branding, and code provided on the public website are owned by TechSSP and protected by applicable copyright laws. You may read, print, and share links to our public articles for personal, non-commercial use.
