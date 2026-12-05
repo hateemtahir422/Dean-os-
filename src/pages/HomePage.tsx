@@ -43,6 +43,15 @@ export const HomePage: React.FC = () => {
           TechSSP is an intentional personal growth platform designed to help you organize your daily hours, build steady self-discipline, and break free from unwanted habits—without stressful gamification or complex productivity clutter.
         </p>
 
+        <div className="max-w-2xl mx-auto space-y-1.5">
+          <p className="text-base sm:text-lg font-bold text-stone-800">
+            Plan your day, build better habits, and stay on track.
+          </p>
+          <p className="text-sm sm:text-base text-stone-600 leading-relaxed">
+            Routine OS is your personal productivity dashboard for managing tasks, tracking habits, and building daily routines.
+          </p>
+        </div>
+
         {/* Clear Primary Call to Action */}
         <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
           <Link

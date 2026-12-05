@@ -65,7 +65,7 @@ export const PublicNavbar: React.FC = () => {
             to="/app"
             className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#4A7C59] hover:bg-[#3D684A] text-white text-xs font-semibold shadow-xs transition-all hover:shadow-sm cursor-pointer group"
           >
-            <span>Open Routine OS</span>
+            <span>Open Routine OS Dashboard</span>
             <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
           </Link>
         </div>
