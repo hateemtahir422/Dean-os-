@@ -38,6 +38,32 @@ const RELATED_SLUG_MAP: Record<string, string[]> = {
   ],
 };
 
+const RELATED_SUMMARY_MAP: Record<string, string> = {
+  'how-to-build-a-daily-routine-that-works':
+    'Focuses on structuring your day around realistic anchors, energy-matched work blocks, and a flexible sample schedule.',
+  'how-to-develop-self-discipline-without-motivation':
+    'Focuses on keeping specific commitments, reducing workspace friction, and practicing self-control in the moment.',
+  'how-to-break-bad-habits-and-replace-them':
+    'Focuses on spotting habit triggers, understanding what rewards keep them going, and choosing practical replacements.',
+  'how-to-stay-consistent-when-you-dont-feel-motivated':
+    'Focuses on multi-week follow-through, simple effort tracking, handling interruptions, and weekly goal reviews.',
+  'how-to-plan-your-day-without-feeling-overwhelmed':
+    'Focuses on triaging competing responsibilities, separating urgent noise from key work, and setting three daily priorities.',
+};
+
+const CTA_INVITATION_MAP: Record<string, string> = {
+  'how-to-build-a-daily-routine-that-works':
+    'Map out flexible time blocks and anchor habits in Routine OS to test a realistic daily schedule.',
+  'how-to-develop-self-discipline-without-motivation':
+    'Turn your daily commitments into clear, checkable actions and track your follow-through in Routine OS.',
+  'how-to-break-bad-habits-and-replace-them':
+    'Track one unwanted habit separately from your schedule while practicing steadier replacements in Routine OS.',
+  'how-to-stay-consistent-when-you-dont-feel-motivated':
+    'Keep a simple record of your weekly effort and return cleanly after busy days in Routine OS.',
+  'how-to-plan-your-day-without-feeling-overwhelmed':
+    'Narrow today’s tasks into clear, manageable priorities inside the Routine OS daily view.',
+};
+
 interface ArticleDetailPageProps {
   slug: string;
 }
@@ -150,17 +176,18 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({ slug }) =>
           const blocks = sec.body.split(/\n\n+/).filter(Boolean);
 
           const renderInlineBold = (text: string) => {
-            const match = text.match(/^\*\*([^*]+)\*\*(?:\s+([\s\S]*))?$/);
-            if (!match) return text;
-            const [, boldPart, rest] = match;
-            if (!rest) {
-              return <strong className="font-bold text-stone-800">{boldPart}</strong>;
-            }
-            return (
-              <>
-                <strong className="font-semibold text-stone-800">{boldPart}</strong> {rest}
-              </>
-            );
+            const parts = text.split(/(\*\*[^*]+\*\*)/g);
+            if (parts.length === 1) return text;
+            return parts.map((part, pIdx) => {
+              if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+                return (
+                  <strong key={pIdx} className="font-semibold text-stone-800">
+                    {part.slice(2, -2)}
+                  </strong>
+                );
+              }
+              return part;
+            });
           };
 
           return (
@@ -175,13 +202,16 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({ slug }) =>
                 const lines = block.split('\n');
                 if (lines.every((line) => line.startsWith('- '))) {
                   return (
-                    <ul key={bIdx} className="space-y-2 pl-1">
+                    <ul key={bIdx} className="list-none space-y-2 pl-1">
                       {lines.map((line, lIdx) => (
                         <li
                           key={lIdx}
                           className="flex items-start gap-2.5 text-[15px] sm:text-base text-stone-700 leading-[1.75]"
                         >
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#4A7C59] mt-2.5 shrink-0" />
+                          <span
+                            aria-hidden="true"
+                            className="w-1.5 h-1.5 rounded-full bg-[#4A7C59] mt-2.5 shrink-0"
+                          />
                           <span>{renderInlineBold(line.slice(2))}</span>
                         </li>
                       ))}
@@ -191,16 +221,13 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({ slug }) =>
 
                 if (lines.every((line) => /^\d+\.\s+/.test(line))) {
                   return (
-                    <ol key={bIdx} className="space-y-2.5 pl-1">
+                    <ol
+                      key={bIdx}
+                      className="list-decimal pl-5 space-y-2 text-[15px] sm:text-base text-stone-700 leading-[1.75] marker:font-semibold marker:text-[#285737]"
+                    >
                       {lines.map((line, lIdx) => (
-                        <li
-                          key={lIdx}
-                          className="flex items-start gap-2.5 text-[15px] sm:text-base text-stone-700 leading-[1.75]"
-                        >
-                          <span className="w-5 h-5 rounded-full bg-[#EBF4EE] text-[#285737] flex items-center justify-center font-bold text-[11px] shrink-0 mt-1">
-                            {lIdx + 1}
-                          </span>
-                          <span>{renderInlineBold(line.replace(/^\d+\.\s+/, ''))}</span>
+                        <li key={lIdx} className="pl-1">
+                          {renderInlineBold(line.replace(/^\d+\.\s+/, ''))}
                         </li>
                       ))}
                     </ol>
@@ -377,7 +404,7 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({ slug }) =>
                     {rel.title}
                   </h3>
                   <p className="text-sm sm:text-xs text-stone-500 line-clamp-2 mt-1.5 leading-relaxed">
-                    {rel.excerpt}
+                    {RELATED_SUMMARY_MAP[rel.slug] ?? rel.excerpt}
                   </p>
                 </div>
                 <div className="pt-3 text-xs font-bold text-[#3D684A] flex items-center gap-1 group-hover:translate-x-1 transition-transform">
@@ -396,7 +423,8 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({ slug }) =>
             Put these insights into daily practice
           </h2>
           <p className="text-sm text-stone-600 leading-relaxed">
-            Organize steady hours and isolate your single bad habit in TechSSP.
+            {CTA_INVITATION_MAP[article.slug] ??
+              'Apply these practical ideas inside the Routine OS daily workspace.'}
           </p>
         </div>
         <Link
