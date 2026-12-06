@@ -80,7 +80,7 @@ export function getRouteMeta(
     return {
       title: 'TechSSP – Personal Growth & Daily Routine Platform',
       description:
-        'Build calm daily routines, track a bad-habit streak separately, and stay consistent on your device with zero ads or signups.',
+        'Build calm daily routines, track a bad-habit streak separately, and stay consistent on your device with no signups.',
       type: 'website',
       canonicalUrl: `${resolvedOrigin}/`,
       structuredData: getHomeStructuredData(resolvedOrigin),

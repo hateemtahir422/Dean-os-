@@ -21,7 +21,7 @@ export const PublicFooter: React.FC = () => {
             </p>
             <div className="flex items-center gap-2 text-xs text-stone-500">
               <Shield className="w-3.5 h-3.5 text-[#4A7C59]" />
-              <span>100% on-device local storage • Zero third-party ad tracking</span>
+              <span>100% on-device local storage • Private routine data</span>
             </div>
           </div>
 
